@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-types:
+    name: TypeScript Type Check
+    runs-on: ubuntu-24.04
+    env:
+      NODE_OPTIONS: --max-old-space-size=5120
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pnpm
+        run: npm install -g pnpm@10.33.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate Prisma Client
+        run: pnpm --filter @stuvin/db db:generate
+      - name: Check types
+        run: pnpm check-types:ci
+
+  lint:
+    name: Lint & Domain Boundaries
+    runs-on: ubuntu-24.04
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pnpm
+        run: npm install -g pnpm@10.33.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate Prisma Client
+        run: pnpm --filter @stuvin/db db:generate
+      - name: Run linter
+        run: pnpm lint:ci
+
+  test:
+    name: Unit & Security Tests
+    runs-on: ubuntu-24.04
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pnpm
+        run: npm install -g pnpm@10.33.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Generate Prisma Client
+        run: pnpm --filter @stuvin/db db:generate
+      - name: Run Community & Security Unit Suites
+        run: |
+          pnpm --filter @stuvin/auth exec vitest run tests/edition-mode.test.ts
+          pnpm --filter @stuvin/organization exec vitest run tests/custom-domain.test.ts
+          pnpm --filter @stuvin/mobile exec vitest run tests/deep-link-boundary.test.ts
+          pnpm --filter web exec vitest run tests/community-single-studio.test.ts tests/auth-otp-security.test.ts tests/r0-secrets-containment.test.ts

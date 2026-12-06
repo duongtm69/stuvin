@@ -1,0 +1,30 @@
+{
+  "name": "@stuvin/notification",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint src --ext .ts",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@stuvin/crypto": "workspace:*",
+    "@stuvin/db": "workspace:*",
+    "@stuvin/events": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@stuvin/typescript-config": "workspace:*",
+    "@stuvin/eslint-config": "workspace:*",
+    "@prisma/client": "^6.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "@stuvin/typescript-config/domain.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "lib": ["es2022", "dom"]
+  },
+  "include": ["src/**/*", "tests/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,96 @@
+# ================================================================
+# STUVIN Monorepo — Docker Build Ignore Configuration
+# Prevents secret leakage, build caches, and redundant files
+# from entering container build context.
+# ================================================================
+
+# Version Control
+.git
+.gitignore
+.gitattributes
+.github
+
+# Package Managers & Dependencies
+node_modules
+*/node_modules
+*/*/node_modules
+*/*/*/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js & Build Artifacts
+.next
+*/.next
+*/*/.next
+dist
+*/dist
+*/*/dist
+build
+*/build
+out
+*/out
+.turbo
+*/.turbo
+*/*/.turbo
+*.tsbuildinfo
+
+# Mobile native outputs are not inputs to the server images.
+apps/mobile/.expo
+apps/mobile/android/.gradle
+apps/mobile/android/**/build
+apps/mobile/android/**/.cxx
+apps/mobile/ios/Pods
+apps/mobile/ios/build
+apps/mobile/ios/DerivedData
+
+# Local browser recordings and generated deliverables
+.playwright-cli
+output
+
+# Environment & Secrets (NEVER bake into images)
+.env*
+**/.env*
+!.env.example
+!**/.env.example
+
+# Docker build recipes are read by BuildKit and are not application source.
+**/Dockerfile
+
+# Test Artifacts & Reports
+coverage
+**/coverage
+playwright-report
+**/playwright-report
+test-results
+**/test-results
+.nyc_output
+**/tests
+**/tests/**
+**/e2e
+**/e2e/**
+
+# Documentation & Operational Runbooks
+docs
+*.md
+!README.md
+backups
+**/backups
+scratch
+**/scratch
+**/scratch/**
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+*.swp
+*.swo
+
+# Local Development Scripts & Temporary Artifacts
+infrastructure/postgres/init.sql
+scripts/scratch
+visual-artifacts-manifest.json
+guardrails-report.json

@@ -1,0 +1,26 @@
+{
+  "name": "@stuvin/identity",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "eslint src --ext .ts",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@stuvin/db": "workspace:*"
+  },
+  "devDependencies": {
+    "@stuvin/typescript-config": "workspace:*",
+    "@stuvin/eslint-config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}
+
+

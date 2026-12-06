@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, [data-theme="dark"], :is(.dark, [data-theme="dark"]) *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Semantic Color Utilities */
+  --color-bg-app: var(--bg-app);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-surface-elevated: var(--bg-surface-elevated);
+  --color-bg-surface-muted: var(--bg-surface-muted);
+  --color-bg-surface-hover: var(--bg-surface-hover);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-focus-ring: var(--focus-ring);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-text: var(--brand-text);
+
+  --color-state-success-bg: var(--state-success-bg);
+  --color-state-success-text: var(--state-success-text);
+  --color-state-success-border: var(--state-success-border);
+  --color-state-warning-bg: var(--state-warning-bg);
+  --color-state-warning-text: var(--state-warning-text);
+  --color-state-warning-border: var(--state-warning-border);
+  --color-state-danger-bg: var(--state-danger-bg);
+  --color-state-danger-text: var(--state-danger-text);
+  --color-state-danger-border: var(--state-danger-border);
+  --color-state-info-bg: var(--state-info-bg);
+  --color-state-info-text: var(--state-info-text);
+  --color-state-info-border: var(--state-info-border);
+
+  --font-manrope: var(--font-manrope), "Manrope", sans-serif;
+  --font-inter: var(--font-inter), "Inter", sans-serif;
+}
+
+/* ============================================================
+   STUVIN Design Tokens — UI Constitution v3.0 (Canonical Semantic Token System)
+   Unified Brand + Product Semantic Token Hierarchy
+   ============================================================ */
+
+:root {
+  /* ── LAYOUT DIMENSIONS & BREAKPOINTS ─────────────────────── */
+  --sidebar-width-desktop: 240px;
+  --sidebar-width-tablet:  64px;
+  --topbar-height:         60px;
+  --content-max-width:     1440px;
+
+  /* ── TIER 1: BRAND PRIMITIVE TOKENS ──────────────────────── */
+  --brand-indigo-950:  #0F172A;
+  --brand-indigo-900:  #1E1B4B;
+  --brand-indigo-800:  #312E81;
+  --brand-indigo-600:  #4F46E5;
+  --brand-indigo-500:  #6366F1;
+  --brand-indigo-100:  #E0E7FF;
+  --brand-indigo-50:   #EEF2FF;
+
+  /* Solid actions retain readable foreground contrast in both themes. */
+  --brand-action-bg:    var(--brand-indigo-600);
+  --brand-action-hover: #4338CA;
+  --brand-action-text:  #FFFFFF;
+
+  --brand-mint-600:    #0D9488;
+  --brand-mint-500:    #2DD4BF;
+  --brand-mint-300:    #5EEAD4;
+  --brand-mint-100:    #CCFBF1;
+
+  --brand-neutral-950: #090D16;
+  --brand-neutral-900: #111827;
+  --brand-neutral-800: #1F2937;
+  --brand-neutral-700: #374151;
+  --brand-neutral-500: #6B7280;
+  --brand-neutral-300: #CBD5E1;
+  --brand-neutral-100: #F8FAFC;
+
+  /* ── TIER 2: SEMANTIC PRODUCT TOKENS — LIGHT MODE (DEFAULT) ─ */
+  /* Surfaces */
+  --bg-app:                 #F8FAFC;
+  --bg-surface:             #FFFFFF;
+  --bg-surface-elevated:    #FFFFFF;
+  --bg-surface-muted:       #F1F5F9;
+  --bg-surface-hover:       #F8FAFC;
+
+  /* Text & Foreground */
+  --text-primary:           #111827;
+  --text-secondary:         #475569;
+  --text-muted:             #64748B;
+  --text-inverse:           #FFFFFF;
+
+  /* Borders & Focus */
+  --border-default:         #E2E8F0;
+  --border-subtle:          #F1F5F9;
+  --border-strong:          #CBD5E1;
+  --focus-ring:             #4F46E5;
+
+  /* Brand Semantic */
+  --brand-primary:          #4F46E5;
+  --brand-primary-hover:    #4338CA;
+  --brand-surface:          #EEF2FF;
+  --brand-text:             #4F46E5;
+
+  /* Semantic Status States */
+  --state-success-bg:       #D1FAE5;
+  --state-success-text:     #16A34A;
+  --state-success-border:   #A7F3D0;
+  --state-warning-bg:       #FEF3C7;
+  --state-warning-text:     #D97706;
+  --state-warning-border:   #FDE68A;
+  --state-danger-bg:        #FEE2E2;
+  --state-danger-text:      #DC2626;
+  --state-danger-border:    #FECACA;
+  --state-info-bg:          #DBEAFE;
+  --state-info-text:        #2563EB;
+  --state-info-border:      #BFDBFE;
+
+  /* Shadcn / Legacy Aliases */
+  --background:             var(--bg-app);
+  --foreground:             var(--text-primary);
+  --card:                   var(--bg-surface);
+  --card-foreground:        var(--text-primary);
+  --popover:                var(--bg-surface);
+  --popover-foreground:     var(--text-primary);
+  --primary:                var(--brand-primary);
+  --primary-foreground:     var(--text-inverse);
+  --secondary:              var(--bg-surface-muted);
+  --secondary-foreground:   var(--text-primary);
+  --muted:                  var(--bg-surface-muted);
+  --muted-foreground:       var(--text-muted);
+  --accent:                 var(--brand-mint-500);
+  --accent-foreground:      var(--text-primary);
+  --destructive:            #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border:                 var(--border-default);
+  --input:                  var(--border-default);
+  --ring:                   var(--focus-ring);
+
+  /* CSS Variable Backwards-Compatibility Aliases */
+  --color-bg:               var(--bg-app);
+  --color-surface:          var(--bg-surface);
+  --color-surface-raised:   var(--bg-surface-muted);
+  --color-border:           var(--border-default);
+  --color-border-strong:    var(--border-strong);
+  --color-border-focus:     var(--focus-ring);
+  --color-text-primary:     var(--text-primary);
+  --color-text-secondary:   var(--text-secondary);
+  --color-text-muted:       var(--text-muted);
+  --color-primary:          var(--brand-primary);
+  --color-primary-hover:    var(--brand-primary-hover);
+  --color-primary-light:    var(--brand-surface);
+  --color-primary-dark:     var(--brand-indigo-800);
+  --color-primary-foreground: var(--text-inverse);
+  --color-accent:           var(--brand-mint-500);
+  --color-accent-light:     var(--brand-mint-100);
+  --color-success:          var(--state-success-text);
+  --color-success-bg:       var(--state-success-bg);
+  --color-warning:          var(--state-warning-text);
+  --color-warning-bg:       var(--state-warning-bg);
+  --color-danger:           var(--state-danger-text);
+  --color-danger-bg:        var(--state-danger-bg);
+  --color-info:             var(--state-info-text);
+  --color-info-bg:          var(--state-info-bg);
+  --color-neutral:          #6B7280;
+  --color-neutral-bg:       #F1F5F9;
+
+  /* ── LAYER Z-INDEX SCALE ─────────────────────────────────── */
+  --layer-base:    0;
+  --layer-header:  30;
+  --layer-sidebar: 40;
+  --layer-overlay: 40;
+  --layer-drawer:  50;
+  --layer-modal:   50;
+  --layer-popover: 100;
+
+  /* ── RADII SCALE ─────────────────────────────────────────── */
+  --radius-pill:   9999px;
+  --radius-card:   16px;
+  --radius-modal:  16px;
+  --radius-button: 10px;
+  --radius-input:  10px;
+  --radius-badge:  999px;
+
+  /* ── SHADOW SCALE ────────────────────────────────────────── */
+  --shadow-card:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-drawer:  -4px 0 16px rgba(0,0,0,0.08);
+  --shadow-modal:   0 8px 32px rgba(0,0,0,0.12);
+  --shadow-dropdown:0 4px 12px rgba(0,0,0,0.10);
+  --shadow-floating:0 12px 32px rgba(0,0,0,0.35);
+}
+
+.dark, [data-theme="dark"] {
+  /* ── SEMANTIC PRODUCT TOKENS — DARK MODE ────────────────── */
+  /* Surfaces */
+  --bg-app:                 #0B0F19;
+  --bg-surface:             #131B2E;
+  --bg-surface-elevated:    #1E293B;
+  --bg-surface-muted:       #1E293B;
+  --bg-surface-hover:       rgba(30, 41, 59, 0.8);
+
+  /* Text & Foreground */
+  --text-primary:           #F8FAFC;
+  --text-secondary:         #94A3B8;
+  --text-muted:             #64748B;
+  --text-inverse:           #0F172A;
+
+  /* Borders & Focus */
+  --border-default:         rgba(255, 255, 255, 0.12);
+  --border-subtle:          rgba(255, 255, 255, 0.06);
+  --border-strong:          rgba(255, 255, 255, 0.20);
+  --focus-ring:             #6366F1;
+
+  /* Brand Semantic */
+  --brand-primary:          #6366F1;
+  --brand-primary-hover:    #4F46E5;
+  --brand-surface:          rgba(99, 102, 241, 0.15);
+  --brand-text:             #818CF8;
+
+  /* Semantic Status States */
+  --state-success-bg:       rgba(34, 197, 94, 0.15);
+  --state-success-text:     #4ADE80;
+  --state-success-border:   rgba(34, 197, 94, 0.3);
+  --state-warning-bg:       rgba(245, 158, 11, 0.15);
+  --state-warning-text:     #FBBF24;
+  --state-warning-border:   rgba(245, 158, 11, 0.3);
+  --state-danger-bg:        rgba(239, 68, 68, 0.15);
+  --state-danger-text:      #F87171;
+  --state-danger-border:    rgba(239, 68, 68, 0.3);
+  --state-info-bg:          rgba(59, 130, 246, 0.15);
+  --state-info-text:        #60A5FA;
+  --state-info-border:      rgba(59, 130, 246, 0.3);
+
+  /* Shadcn / Legacy Aliases */
+  --background:             var(--bg-app);
+  --foreground:             var(--text-primary);
+  --card:                   var(--bg-surface);
+  --card-foreground:        var(--text-primary);
+  --popover:                var(--bg-surface);
+  --popover-foreground:     var(--text-primary);
+  --primary:                var(--brand-primary);
+  --primary-foreground:     #FFFFFF;
+  --secondary:              var(--bg-surface-muted);
+  --secondary-foreground:   var(--text-primary);
+  --muted:                  var(--bg-surface-muted);
+  --muted-foreground:       var(--text-muted);
+  --accent:                 var(--bg-surface-muted);
+  --accent-foreground:      var(--brand-primary);
+  --destructive:            #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border:                 var(--border-default);
+  --input:                  var(--border-default);
+  --ring:                   var(--focus-ring);
+
+  /* CSS Variable Backwards-Compatibility Aliases */
+  --color-bg:               var(--bg-app);
+  --color-surface:          var(--bg-surface);
+  --color-surface-raised:   var(--bg-surface-muted);
+  --color-border:           var(--border-default);
+  --color-border-strong:    var(--border-strong);
+  --color-border-focus:     var(--focus-ring);
+  --color-text-primary:     var(--text-primary);
+  --color-text-secondary:   var(--text-secondary);
+  --color-text-muted:       var(--text-muted);
+  --color-primary:          var(--brand-primary);
+  --color-primary-hover:    var(--brand-primary-hover);
+  --color-primary-light:    var(--brand-surface);
+  --color-primary-dark:     #0F172A;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent:           #2DD4BF;
+  --color-accent-light:     rgba(45, 212, 191, 0.18);
+  --color-success:          var(--state-success-text);
+  --color-success-bg:       var(--state-success-bg);
+  --color-warning:          var(--state-warning-text);
+  --color-warning-bg:       var(--state-warning-bg);
+  --color-danger:           var(--state-danger-text);
+  --color-danger-bg:        var(--state-danger-bg);
+  --color-info:             var(--state-info-text);
+  --color-info-bg:          var(--state-info-bg);
+  --color-neutral:          #9CA3AF;
+  --color-neutral-bg:       var(--bg-surface-muted);
+
+  --shadow-card:    0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-drawer:  -4px 0 16px rgba(0,0,0,0.5);
+  --shadow-modal:   0 8px 32px rgba(0,0,0,0.6);
+  --shadow-dropdown:0 4px 12px rgba(0,0,0,0.5);
+  --shadow-floating:0 12px 32px rgba(0,0,0,0.6);
+}
+
+html {
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-inter), "Inter", sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-manrope {
+    font-family: var(--font-manrope), "Manrope", sans-serif;
+  }
+
+  button, input, select, textarea, table, .font-inter {
+    font-family: var(--font-inter), "Inter", sans-serif;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ── SCROLLBAR ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── FOCUS RING ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── TOUCH TARGET QUALITY GUARDS (PWA / Mobile >= 44px) ──────── */
+@media (max-width: 767px) {
+  button:not(.no-min-touch), 
+  input[type="button"], 
+  input[type="submit"], 
+  .touch-target {
+    min-height: 44px;
+  }
+}
+
+/* ── PREVENT ACCIDENTAL HORIZONTAL OVERFLOW ON ROOT ────────── */
+html, body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+/* ── INFINITE MARQUEE ANIMATIONS ───────────────────────────── */
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 80s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 80s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}

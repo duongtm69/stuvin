@@ -1,0 +1,30 @@
+{
+  "name": "@stuvin/ui",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./html-sanitizer": "./src/html-sanitizer.ts",
+    "./*": "./src/*.tsx"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "generate:component": "turbo gen react-component",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@stuvin/eslint-config": "workspace:*",
+    "@stuvin/typescript-config": "workspace:*",
+    "@types/node": "^22.15.3",
+    "@types/sanitize-html": "^2.16.1",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "eslint": "^9.39.1",
+    "typescript": "5.9.2"
+  },
+  "dependencies": {
+    "parse5": "^8.0.0",
+    "sanitize-html": "^2.18.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

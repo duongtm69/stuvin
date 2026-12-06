@@ -1,0 +1,11 @@
+{
+  "extends": "@stuvin/typescript-config/domain.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "paths": {
+      "@stuvin/db": ["../db/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

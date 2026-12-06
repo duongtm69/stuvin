@@ -1,0 +1,19 @@
+import {useRef,useState} from 'react'
+import {View,Text,Pressable,Alert,useColorScheme} from 'react-native'
+import {customerBookingStatusLabel} from '@stuvin/api-client'
+import type {useAppointmentCommandRecovery} from '../services/use-appointment-command-recovery'
+export function AppointmentRecoveryPanel({recovery,onViewBookings,onReleased}:{recovery:ReturnType<typeof useAppointmentCommandRecovery>;onViewBookings:()=>void;onReleased:()=>void}){
+  const [error,setError]=useState<string|null>(null),busy=useRef(false),dark=useColorScheme()==='dark'
+  const result=recovery.result,color=dark?'#f8fafc':'#0f172a'
+  const bookingDisabled=result?.state==='REVIEW'&&result.proof?.state==='UNBOUND_ACTIVE'&&!result.proof.bookingEnabled
+  async function run(action:()=>Promise<unknown>,release=false){if(busy.current)return;busy.current=true;setError(null);try{await action();if(release)onReleased()}catch(value){setError(value instanceof Error?value.message:'Chưa đối chiếu được yêu cầu. Vui lòng thử lại.')}finally{busy.current=false}}
+  const button=(label:string,action:()=>void)=><Pressable accessibilityRole="button" onPress={action} disabled={recovery.loading} style={{paddingVertical:10}}><Text style={{color:'#6366f1',fontWeight:'600'}}>{label}</Text></Pressable>
+  if(!recovery.loading&&result?.state==='EMPTY'&&!error)return null
+  return <View accessibilityLabel="Khôi phục yêu cầu đặt lịch" style={{gap:10,padding:12,borderWidth:1,borderColor:dark?'#475569':'#cbd5e1',borderRadius:12}}>
+    {recovery.loading?<Text accessibilityLiveRegion="polite" style={{color}}>Đang kiểm tra yêu cầu đã lưu…</Text>:result?.state==='RECORDED'?<><Text style={{color}}>{result.proof.matchesCommand&&result.proof.matchesIntent?'Yêu cầu trước đã ghi nhận: ':'Đã có lịch liên quan, nhưng chưa đối chiếu khớp nội dung yêu cầu. Hãy kiểm tra lịch: '}{customerBookingStatusLabel(result.proof.status)}{result.proof.removed?' · Đã được studio gỡ khỏi lịch':''}.</Text>{button('Xem lịch đặt',onViewBookings)}{button('Đã xem kết quả, chuẩn bị yêu cầu mới',()=>void run(recovery.release,true))}</>:result?.state==='EXPIRED'||result?.state==='CLOSED'?<><Text style={{color}}>Yêu cầu cũ đã kết thúc và chưa tạo lịch hẹn.</Text>{button('Chuẩn bị yêu cầu mới',()=>void run(recovery.release,true))}</>:result?.state==='PENDING'?<Text style={{color}}>Đã khôi phục nội dung yêu cầu trước. Chưa thấy kết quả được ghi nhận; bạn có thể gửi lại cùng yêu cầu.</Text>:result?.state==='UNAVAILABLE'?<Text accessibilityRole="alert" style={{color}}>Chưa truy cập được lưu trữ an toàn để khôi phục. Hệ thống chưa gửi yêu cầu đặt lịch mới. Vui lòng mở khóa thiết bị và kiểm tra lại.</Text>:result?.state==='REVIEW'?<Text accessibilityRole="alert" style={{color}}>{bookingDisabled?'Studio đang tạm dừng đặt lịch mới. Bạn vẫn có thể kiểm tra kết quả hoặc kết thúc yêu cầu đang chờ.':'Yêu cầu cũ cần đối chiếu. Hệ thống giữ mã yêu cầu và chưa gửi yêu cầu thay thế.'}</Text>:<Text accessibilityRole="alert" style={{color}}>Chưa xác nhận được kết quả yêu cầu cũ. Hãy kiểm tra với máy chủ trước khi tiếp tục.</Text>}
+    {!recovery.loading&&result?.state!=='EMPTY'&&button('Kiểm tra yêu cầu',()=>void run(()=>recovery.check()))}
+    {!recovery.loading&&result&&'command'in result&&result.command.quoteId&&result.command.quoteHash&&!['RECORDED','EXPIRED','CLOSED'].includes(result.state)&&button('Kiểm tra và kết thúc yêu cầu đang chờ',()=>Alert.alert('Kiểm tra yêu cầu cũ','Nếu lịch đã tạo, hệ thống sẽ hiển thị kết quả. Nếu chưa tạo, yêu cầu cũ sẽ được kết thúc để bạn chỉnh sửa.',[{text:'Quay lại',style:'cancel'},{text:'Kiểm tra và kết thúc',onPress:()=>void run(()=>recovery.closeAndRelease(),true)}]))}
+    {!recovery.loading&&result?.state==='REVIEW'&&button('Xem lịch để đối chiếu với studio',onViewBookings)}
+    {(error||recovery.message)&&<Text accessibilityRole="alert" style={{color:'#ef4444'}}>{error??recovery.message}</Text>}
+  </View>
+}

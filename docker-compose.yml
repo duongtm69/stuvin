@@ -1,0 +1,182 @@
+# ==============================================================================
+# STUVIN Community Edition — 1-Command Self-Hosted Single-Studio Stack
+#
+# Quickstart:
+#   cp .env.example .env
+#   docker compose up -d
+#
+# Includes:
+#   - PostgreSQL 16 with strict Tenant RLS roles
+#   - Redis 7 for cache & BullMQ queues
+#   - Automatic one-shot Prisma migrations + RLS setup (db-init)
+#   - STUVIN Web App (100% Studio features for 1 Studio on root domain)
+#   - STUVIN Background Worker (schedules, notifications, outbox, payroll)
+#
+# Need Multi-Studio management, *.stuvin.com subdomains, automated Custom
+# Domain SSL, daily PITR backups & zero maintenance?
+# Upgrade to STUVIN Cloud: https://stuvin.com
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: stuvin_community_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-stuvin_community}
+      POSTGRES_USER: ${POSTGRES_USER:-stuvin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+      PLATFORM_DB_PASSWORD: ${PLATFORM_DB_PASSWORD:?Set PLATFORM_DB_PASSWORD in .env}
+    volumes:
+      - stuvin_community_postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - ./infrastructure/postgres/init-community-roles.sh:/docker-entrypoint-initdb.d/20-init-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stuvin} -d ${POSTGRES_DB:-stuvin_community}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: stuvin_community_redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --requirepass ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+      --appendonly yes
+    volumes:
+      - stuvin_community_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  db-init:
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+      target: runner
+    container_name: stuvin_community_db_init
+    restart: "no"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-stuvin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      APP_DATABASE_URL: postgresql://stuvin_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      PLATFORM_DATABASE_URL: postgresql://stuvin_platform_admin:${PLATFORM_DB_PASSWORD:?Set PLATFORM_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+    command: >
+      sh -c "pnpm --filter @stuvin/db db:migrate:deploy && pnpm --filter @stuvin/db db:apply:rls"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: runner
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:4000}
+        NEXT_PUBLIC_APP_DOMAIN: ${APP_DOMAIN:-localhost}
+        NEXT_PUBLIC_STUVIN_EDITION: community
+    container_name: stuvin_community_web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-4000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+      STUVIN_EDITION: community
+      NEXT_PUBLIC_STUVIN_EDITION: community
+      SINGLE_STUDIO_SLUG: ${SINGLE_STUDIO_SLUG:-}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-stuvin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      APP_DATABASE_URL: postgresql://stuvin_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      PLATFORM_DATABASE_URL: postgresql://stuvin_platform_admin:${PLATFORM_DB_PASSWORD:?Set PLATFORM_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}@redis:6379
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4000}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:4000}
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+      NEXT_PUBLIC_APP_DOMAIN: ${APP_DOMAIN:-localhost}
+      AUTH_TRUSTED_PROXY_SECRET: ${AUTH_TRUSTED_PROXY_SECRET:?Set AUTH_TRUSTED_PROXY_SECRET in .env}
+      QR_SIGNING_SECRET: ${QR_SIGNING_SECRET:-}
+      PAYMENT_ENCRYPTION_KEY: ${PAYMENT_ENCRYPTION_KEY:?Set PAYMENT_ENCRYPTION_KEY in .env}
+      PLATFORM_ADMIN_ENCRYPTION_KEY: ${PLATFORM_ADMIN_ENCRYPTION_KEY:?Set PLATFORM_ADMIN_ENCRYPTION_KEY in .env}
+      IMPERSONATE_SECRET: ${IMPERSONATE_SECRET:?Set IMPERSONATE_SECRET in .env}
+      CRON_SECRET: ${CRON_SECRET:?Set CRON_SECRET in .env}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-resend}
+      EMAIL_FROM: ${EMAIL_FROM:-STUVIN Studio <noreply@example.com>}
+      EMAIL_PAYLOAD_ENCRYPTION_KEY: ${EMAIL_PAYLOAD_ENCRYPTION_KEY:?Set EMAIL_PAYLOAD_ENCRYPTION_KEY in .env}
+      EMAIL_PAYLOAD_ENCRYPTION_KEY_ID: ${EMAIL_PAYLOAD_ENCRYPTION_KEY_ID:-k1}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      BREVO_SMTP_HOST: ${BREVO_SMTP_HOST:-smtp-relay.brevo.com}
+      BREVO_SMTP_PORT: ${BREVO_SMTP_PORT:-587}
+      BREVO_SMTP_USER: ${BREVO_SMTP_USER:-}
+      BREVO_SMTP_PASS: ${BREVO_SMTP_PASS:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      SEPAY_API_KEY: ${SEPAY_API_KEY:-}
+      SEPAY_WEBHOOK_SECRET: ${SEPAY_WEBHOOK_SECRET:-}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      R2_BUCKET_NAME: ${R2_BUCKET_NAME:-}
+      R2_PUBLIC_URL: ${R2_PUBLIC_URL:-}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  worker:
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+      target: runner
+    container_name: stuvin_community_worker
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      STUVIN_EDITION: community
+      DATABASE_URL: postgresql://${POSTGRES_USER:-stuvin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      APP_DATABASE_URL: postgresql://stuvin_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      PLATFORM_DATABASE_URL: postgresql://stuvin_platform_admin:${PLATFORM_DB_PASSWORD:?Set PLATFORM_DB_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-stuvin_community}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}@redis:6379
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:4000}
+      CRON_SECRET: ${CRON_SECRET:?Set CRON_SECRET in .env}
+      PAYMENT_ENCRYPTION_KEY: ${PAYMENT_ENCRYPTION_KEY:?Set PAYMENT_ENCRYPTION_KEY in .env}
+      PLATFORM_ADMIN_ENCRYPTION_KEY: ${PLATFORM_ADMIN_ENCRYPTION_KEY:?Set PLATFORM_ADMIN_ENCRYPTION_KEY in .env}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-resend}
+      EMAIL_FROM: ${EMAIL_FROM:-STUVIN Studio <noreply@example.com>}
+      EMAIL_PAYLOAD_ENCRYPTION_KEY: ${EMAIL_PAYLOAD_ENCRYPTION_KEY:?Set EMAIL_PAYLOAD_ENCRYPTION_KEY in .env}
+      EMAIL_PAYLOAD_ENCRYPTION_KEY_ID: ${EMAIL_PAYLOAD_ENCRYPTION_KEY_ID:-k1}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "services/worker/dist/healthcheck.js"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  stuvin_community_postgres_data:
+    driver: local
+  stuvin_community_redis_data:
+    driver: local

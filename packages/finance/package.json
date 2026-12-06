@@ -1,0 +1,42 @@
+{
+  "name": "@stuvin/finance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./payment-plan-contract": "./src/payment-plan-command.contract.ts",
+    "./bank-application-contract": "./src/bank-application.contract.ts",
+    "./bank-application-evidence": "./src/bank-application-evidence.ts",
+    "./tuition-roster-types": "./src/tuition-roster.types.ts",
+    "./tuition-configuration-contract": "./src/tuition-configuration-contract.ts",
+    "./appointment-payment-evidence": "./src/appointment-payment-evidence.ts",
+    "./appointment-checkout-contract": "./src/appointment-checkout-contract.ts",
+    "./package-checkout-contract": "./src/package-checkout-contract.ts",
+    "./membership-activation": "./src/subscription/membership-activation.service.ts",
+    "./money": "./src/money.ts",
+    "./member-invoice-cash": "./src/member-invoice-cash.ts"
+  },
+  "scripts": {
+    "lint": "eslint src --ext .ts",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests --fileParallelism=false"
+  },
+  "dependencies": {
+    "@stuvin/db": "workspace:*",
+    "@stuvin/events": "workspace:*",
+    "@stuvin/crypto": "workspace:*",
+    "@paralleldrive/cuid2": "^2.2.2",
+    "@prisma/client": "^6.0.0",
+    "stripe": "^17.4.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "@stuvin/eslint-config": "workspace:*",
+    "@stuvin/typescript-config": "workspace:*",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}

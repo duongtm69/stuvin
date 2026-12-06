@@ -1,0 +1,10 @@
+{
+  "extends": "@stuvin/typescript-config/base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@stuvin/redis": ["./src/index.ts"]
+    }
+  },
+  "include": ["src/**/*", "tests/**/*"]
+}

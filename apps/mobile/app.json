@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "STUVIN",
+    "slug": "stuvin-customer",
+    "version": "1.0.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "stuvin",
+    "plugins": [
+      "expo-notifications",
+      ["expo-secure-store", { "configureAndroidBackup": true }]
+    ],
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stuvin.customer",
+      "infoPlist": {
+        "NSCameraUsageDescription": "STUVIN sử dụng camera để quét mã QR điểm danh vào lớp học tại phòng tập.",
+        "NSLocationWhenInUseUsageDescription": "STUVIN sử dụng vị trí để gợi ý các phòng tập Pilates và Yoga gần bạn nhất.",
+        "NSCalendarsUsageDescription": "STUVIN cho phép bạn đồng bộ lịch tập đã đặt vào ứng dụng Lịch của thiết bị.",
+        "NSRemindersUsageDescription": "STUVIN nhắc nhở bạn trước giờ tập 2 tiếng."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.stuvin.customer",
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR",
+        "VIBRATE",
+        "POST_NOTIFICATIONS"
+      ]
+    }
+  }
+}

@@ -1,0 +1,403 @@
+/**
+ * Complete 200-route manifest (165 apps/web + 35 apps/admin)
+ * plus 14 Studio Host menu groups and 16+ Settings tabs/subpages.
+ *
+ * Derived directly from:
+ * - web_static_audit.md (165 apps/web pages)
+ * - admin_api_audit.md (34 apps/admin pages + root `/`)
+ * - stuvin_e2e_user_test_master_plan.md
+ */
+
+export interface RouteEntry {
+  readonly pattern: string
+  readonly subsystem: 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
+  readonly dynamic?: boolean
+  readonly expectedRedirect?: boolean
+  readonly note?: string
+}
+
+export const SUBSYSTEM_A_PUBLIC_AUTH_ROUTES: readonly RouteEntry[] = [
+  { pattern: '/', subsystem: 'A' },
+  { pattern: '/about', subsystem: 'A' },
+  { pattern: '/blog', subsystem: 'A' },
+  { pattern: '/blog/[slug]', subsystem: 'A', dynamic: true },
+  { pattern: '/blog/category/[slug]', subsystem: 'A', dynamic: true },
+  { pattern: '/blog/preview/[token]', subsystem: 'A', dynamic: true },
+  { pattern: '/blog/tag/[slug]', subsystem: 'A', dynamic: true },
+  { pattern: '/book/[sessionId]', subsystem: 'A', dynamic: true },
+  { pattern: '/careers', subsystem: 'A' },
+  { pattern: '/contact', subsystem: 'A' },
+  { pattern: '/customer-stories', subsystem: 'A' },
+  { pattern: '/developers', subsystem: 'A', expectedRedirect: true },
+  { pattern: '/features', subsystem: 'A' },
+  { pattern: '/features/[slug]', subsystem: 'A', dynamic: true },
+  { pattern: '/forgot-password', subsystem: 'A' },
+  { pattern: '/forms/[formId]', subsystem: 'A', dynamic: true },
+  { pattern: '/guides', subsystem: 'A' },
+  { pattern: '/login', subsystem: 'A' },
+  { pattern: '/network-passes/share/[token]', subsystem: 'A', dynamic: true },
+  { pattern: '/offline', subsystem: 'A' },
+  { pattern: '/opening-studio', subsystem: 'A' },
+  { pattern: '/opening-studios', subsystem: 'A', expectedRedirect: true },
+  { pattern: '/press', subsystem: 'A' },
+  { pattern: '/pricing', subsystem: 'A' },
+  { pattern: '/privacy', subsystem: 'A' },
+  { pattern: '/referral', subsystem: 'A' },
+  { pattern: '/register', subsystem: 'A' },
+  { pattern: '/reset-password', subsystem: 'A' },
+  { pattern: '/sign-in', subsystem: 'A', expectedRedirect: true },
+  { pattern: '/sign-up', subsystem: 'A', expectedRedirect: true },
+  { pattern: '/sign-up/member', subsystem: 'A', expectedRedirect: true },
+  { pattern: '/studios', subsystem: 'A' },
+  { pattern: '/studios/[slug]', subsystem: 'A', dynamic: true },
+  { pattern: '/terms', subsystem: 'A' },
+  { pattern: '/u/[slug]', subsystem: 'A', dynamic: true },
+  { pattern: '/unauthorized', subsystem: 'A' },
+  { pattern: '/webchat/embed/[slug]', subsystem: 'A', dynamic: true },
+  { pattern: '/workspace-selector', subsystem: 'A' },
+] as const
+
+export const SUBSYSTEM_B_STUDIO_ROUTES: readonly RouteEntry[] = [
+  { pattern: '/account', subsystem: 'B' },
+  { pattern: '/analytics', subsystem: 'B' },
+  { pattern: '/analytics/funnels', subsystem: 'B' },
+  { pattern: '/analytics/reports', subsystem: 'B' },
+  { pattern: '/appointments', subsystem: 'B' },
+  { pattern: '/appointments/boards', subsystem: 'B' },
+  { pattern: '/appointments/requests', subsystem: 'B' },
+  { pattern: '/appointments/reservations', subsystem: 'B' },
+  { pattern: '/appointments/services', subsystem: 'B' },
+  { pattern: '/apps', subsystem: 'B' },
+  { pattern: '/apps/integrations', subsystem: 'B' },
+  { pattern: '/attendance', subsystem: 'B' },
+  { pattern: '/billing', subsystem: 'B' },
+  { pattern: '/checkin', subsystem: 'B' },
+  { pattern: '/classes', subsystem: 'B' },
+  { pattern: '/classes/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/classes/new', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/community', subsystem: 'B' },
+  { pattern: '/community/posts', subsystem: 'B' },
+  { pattern: '/community/posts/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/community/posts/new', subsystem: 'B' },
+  { pattern: '/community/tiers', subsystem: 'B' },
+  { pattern: '/customer-referrals', subsystem: 'B' },
+  { pattern: '/customers', subsystem: 'B' },
+  { pattern: '/customers/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/customers/fields', subsystem: 'B' },
+  { pattern: '/customers/intake-forms', subsystem: 'B' },
+  { pattern: '/customers/notes', subsystem: 'B' },
+  { pattern: '/customers/payment-plans', subsystem: 'B' },
+  { pattern: '/customers/tags', subsystem: 'B' },
+  { pattern: '/dashboard', subsystem: 'B' },
+  { pattern: '/finance', subsystem: 'B' },
+  { pattern: '/finance/dunning', subsystem: 'B' },
+  { pattern: '/financials', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/inbox', subsystem: 'B' },
+  { pattern: '/inbox/email-journal', subsystem: 'B' },
+  { pattern: '/loyalty', subsystem: 'B' },
+  { pattern: '/marketing', subsystem: 'B' },
+  { pattern: '/marketing/ads', subsystem: 'B' },
+  { pattern: '/marketing/automations', subsystem: 'B' },
+  { pattern: '/marketing/automations/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/marketing/campaigns', subsystem: 'B' },
+  { pattern: '/marketing/campaigns/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/marketing/leads', subsystem: 'B' },
+  { pattern: '/marketing/leads/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/marketing/retention', subsystem: 'B' },
+  { pattern: '/marketing/revenue', subsystem: 'B' },
+  { pattern: '/marketing/reviews', subsystem: 'B' },
+  { pattern: '/marketing/segments', subsystem: 'B' },
+  { pattern: '/marketing/spotfiller', subsystem: 'B' },
+  { pattern: '/marketing/templates', subsystem: 'B' },
+  { pattern: '/marketing/webchat', subsystem: 'B' },
+  { pattern: '/media', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/media/collections', subsystem: 'B' },
+  { pattern: '/media/library', subsystem: 'B' },
+  { pattern: '/memberships', subsystem: 'B' },
+  { pattern: '/memberships/network', subsystem: 'B' },
+  { pattern: '/notifications', subsystem: 'B' },
+  { pattern: '/offerings', subsystem: 'B' },
+  { pattern: '/onboarding', subsystem: 'B' },
+  { pattern: '/payroll', subsystem: 'B' },
+  { pattern: '/payroll/hourly-rates', subsystem: 'B' },
+  { pattern: '/payroll/hourly-roles', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/payroll/hours', subsystem: 'B' },
+  { pattern: '/payroll/pay-rates', subsystem: 'B' },
+  { pattern: '/payroll/timesheets', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/platform-gate', subsystem: 'B' },
+  { pattern: '/pos', subsystem: 'B' },
+  { pattern: '/pos/products/new', subsystem: 'B' },
+  { pattern: '/refer-stuvin', subsystem: 'B' },
+  { pattern: '/referrals', subsystem: 'B' },
+  { pattern: '/schedule', subsystem: 'B' },
+  { pattern: '/settings', subsystem: 'B' },
+  { pattern: '/settings/ai-agent', subsystem: 'B' },
+  { pattern: '/settings/community-access-tiers', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/settings/custom-domain', subsystem: 'B' },
+  { pattern: '/settings/data-export', subsystem: 'B' },
+  { pattern: '/settings/lead-pipelines', subsystem: 'B' },
+  { pattern: '/settings/messaging', subsystem: 'B' },
+  { pattern: '/settings/offerings', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/settings/portal', subsystem: 'B' },
+  { pattern: '/students', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/students/[id]', subsystem: 'B', dynamic: true, expectedRedirect: true },
+  { pattern: '/studio/dashboard', subsystem: 'B', expectedRedirect: true },
+  { pattern: '/tasks', subsystem: 'B' },
+  { pattern: '/teachers', subsystem: 'B' },
+  { pattern: '/teachers/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/team', subsystem: 'B' },
+  { pattern: '/team/roles', subsystem: 'B' },
+  { pattern: '/team/roles/[roleId]', subsystem: 'B', dynamic: true },
+  { pattern: '/team/roles/new', subsystem: 'B' },
+  { pattern: '/team/staff-accounts', subsystem: 'B' },
+  { pattern: '/team/staff-accounts/[id]', subsystem: 'B', dynamic: true },
+  { pattern: '/team/staff-accounts/new', subsystem: 'B' },
+  { pattern: '/tuition-ledgers', subsystem: 'B' },
+] as const
+
+export const SUBSYSTEM_C_CUSTOMER_ROUTES: readonly RouteEntry[] = [
+  { pattern: '/customer', subsystem: 'C', expectedRedirect: true },
+  { pattern: '/customer/appointments', subsystem: 'C' },
+  { pattern: '/customer/classes', subsystem: 'C' },
+  { pattern: '/customer/courses', subsystem: 'C' },
+  { pattern: '/customer/dashboard', subsystem: 'C', expectedRedirect: true },
+  { pattern: '/customer/feed', subsystem: 'C' },
+  { pattern: '/customer/inbox', subsystem: 'C' },
+  { pattern: '/customer/memberships', subsystem: 'C' },
+  { pattern: '/customer/notifications', subsystem: 'C' },
+  { pattern: '/customer/payments', subsystem: 'C' },
+  { pattern: '/customer/profile', subsystem: 'C' },
+  { pattern: '/customer/referral', subsystem: 'C' },
+  { pattern: '/customer/studios', subsystem: 'C' },
+  { pattern: '/customer/videos', subsystem: 'C' },
+  { pattern: '/portal', subsystem: 'C', expectedRedirect: true },
+  { pattern: '/portal/community', subsystem: 'C' },
+  { pattern: '/portal/community/[postId]', subsystem: 'C', dynamic: true },
+  { pattern: '/portal/on-demand', subsystem: 'C' },
+  { pattern: '/portal/on-demand/[id]', subsystem: 'C', dynamic: true },
+] as const
+
+export const SUBSYSTEM_D_TEACHER_ROUTES: readonly RouteEntry[] = [
+  { pattern: '/teacher/attendance', subsystem: 'D' },
+  { pattern: '/teacher/classes', subsystem: 'D' },
+  { pattern: '/teacher/dashboard', subsystem: 'D', expectedRedirect: true },
+  { pattern: '/teacher/messages', subsystem: 'D' },
+  { pattern: '/teacher/payroll', subsystem: 'D' },
+  { pattern: '/teacher/schedule', subsystem: 'D' },
+  { pattern: '/teacher/students', subsystem: 'D' },
+] as const
+
+export const SUBSYSTEM_E_STAFF_ROUTES: readonly RouteEntry[] = [
+  { pattern: '/staff/check-in', subsystem: 'E' },
+  { pattern: '/staff/customers', subsystem: 'E' },
+  { pattern: '/staff/dashboard', subsystem: 'E', expectedRedirect: true },
+  { pattern: '/staff/messages', subsystem: 'E', expectedRedirect: true },
+  { pattern: '/staff/schedule', subsystem: 'E' },
+  { pattern: '/staff/tasks', subsystem: 'E' },
+] as const
+
+export const SUBSYSTEM_F_ADMIN_ROUTES: readonly RouteEntry[] = [
+  { pattern: '/', subsystem: 'F', expectedRedirect: true },
+  { pattern: '/entry', subsystem: 'F', expectedRedirect: true },
+  { pattern: '/login', subsystem: 'F' },
+  { pattern: '/setup-2fa', subsystem: 'F' },
+  { pattern: '/login/2fa', subsystem: 'F' },
+  { pattern: '/access-denied', subsystem: 'F' },
+  { pattern: '/dashboard', subsystem: 'F' },
+  { pattern: '/studios', subsystem: 'F' },
+  { pattern: '/studios/[orgId]', subsystem: 'F', dynamic: true },
+  { pattern: '/users', subsystem: 'F' },
+  { pattern: '/users/[userId]', subsystem: 'F', dynamic: true },
+  { pattern: '/blog', subsystem: 'F', expectedRedirect: true },
+  { pattern: '/blog/posts', subsystem: 'F' },
+  { pattern: '/blog/posts/new', subsystem: 'F', expectedRedirect: true },
+  { pattern: '/blog/posts/[id]', subsystem: 'F', dynamic: true },
+  { pattern: '/blog/categories', subsystem: 'F' },
+  { pattern: '/blog/tags', subsystem: 'F' },
+  { pattern: '/blog/api-keys', subsystem: 'F' },
+  { pattern: '/announcements', subsystem: 'F' },
+  { pattern: '/approvals', subsystem: 'F' },
+  { pattern: '/plans', subsystem: 'F' },
+  { pattern: '/billing', subsystem: 'F' },
+  { pattern: '/billing/invoices/[id]/refund', subsystem: 'F', dynamic: true },
+  { pattern: '/referrals', subsystem: 'F' },
+  { pattern: '/support', subsystem: 'F' },
+  { pattern: '/support/[id]', subsystem: 'F', dynamic: true },
+  { pattern: '/operations', subsystem: 'F' },
+  { pattern: '/operations/security', subsystem: 'F' },
+  { pattern: '/analytics', subsystem: 'F' },
+  { pattern: '/feature-flags', subsystem: 'F' },
+  { pattern: '/audit', subsystem: 'F' },
+  { pattern: '/settings', subsystem: 'F' },
+  { pattern: '/settings/governance', subsystem: 'F' },
+  { pattern: '/settings/privacy', subsystem: 'F' },
+  { pattern: '/settings/config', subsystem: 'F' },
+] as const
+
+/**
+ * The 14 Studio Host Menu Groups (B1-B14 in Master Plan) + Settings Tabs (16 tabs).
+ */
+export interface StudioMenuGroup {
+  readonly number: number
+  readonly id: string
+  readonly navIds: readonly string[]
+  readonly primaryRoute: string
+  readonly subRoutes: readonly string[]
+}
+
+export const STUDIO_MENU_GROUPS: readonly StudioMenuGroup[] = [
+  { number: 1, id: 'onboarding', navIds: ['onboarding'], primaryRoute: '/onboarding', subRoutes: [] },
+  { number: 2, id: 'dashboard', navIds: ['dashboard'], primaryRoute: '/dashboard', subRoutes: ['/studio/dashboard'] },
+  { number: 3, id: 'inbox', navIds: ['inbox'], primaryRoute: '/inbox', subRoutes: ['/inbox/email-journal'] },
+  { number: 4, id: 'pos', navIds: ['pos'], primaryRoute: '/pos', subRoutes: ['/pos/products/new'] },
+  {
+    number: 5,
+    id: 'classes-tuition',
+    navIds: ['classes', 'tuitions'],
+    primaryRoute: '/classes',
+    subRoutes: ['/schedule', '/attendance', '/checkin', '/classes?tab=tuition', '/tuition-ledgers'],
+  },
+  {
+    number: 6,
+    id: 'appointments',
+    navIds: ['appointments'],
+    primaryRoute: '/appointments',
+    subRoutes: [
+      '/appointments/reservations',
+      '/appointments/requests',
+      '/appointments/services',
+      '/appointments/boards',
+    ],
+  },
+  {
+    number: 7,
+    id: 'customers',
+    navIds: ['customers'],
+    primaryRoute: '/customers',
+    subRoutes: [
+      '/customers/fields',
+      '/customers/tags',
+      '/customers/notes',
+      '/customers/payment-plans',
+      '/customers/intake-forms',
+    ],
+  },
+  {
+    number: 8,
+    id: 'memberships-offerings',
+    navIds: ['memberships'],
+    primaryRoute: '/memberships',
+    subRoutes: ['/memberships/network', '/offerings'],
+  },
+  {
+    number: 9,
+    id: 'team-payroll',
+    navIds: ['team'],
+    primaryRoute: '/team',
+    subRoutes: [
+      '/teachers',
+      '/team/staff-accounts',
+      '/team/roles',
+      '/tasks',
+      '/payroll',
+      '/payroll/hours',
+      '/payroll/pay-rates',
+      '/payroll/hourly-rates',
+    ],
+  },
+  {
+    number: 10,
+    id: 'marketing-loyalty',
+    navIds: ['marketing'],
+    primaryRoute: '/marketing',
+    subRoutes: [
+      '/marketing/leads',
+      '/marketing/webchat',
+      '/marketing/ads',
+      '/marketing/automations',
+      '/marketing/campaigns',
+      '/marketing/segments',
+      '/marketing/templates',
+      '/marketing/revenue',
+      '/marketing/retention',
+      '/customer-referrals',
+      '/marketing/reviews',
+      '/marketing/spotfiller',
+      '/loyalty',
+    ],
+  },
+  {
+    number: 11,
+    id: 'community-media',
+    navIds: ['community'],
+    primaryRoute: '/community',
+    subRoutes: ['/community/posts', '/community/tiers', '/media/library', '/media/collections'],
+  },
+  {
+    number: 12,
+    id: 'analytics-financials',
+    navIds: ['analytics', 'financials'],
+    primaryRoute: '/analytics',
+    subRoutes: ['/analytics/funnels', '/analytics/reports', '/finance', '/finance/dunning', '/billing'],
+  },
+  {
+    number: 13,
+    id: 'apps-refer',
+    navIds: ['apps', 'refer-and-earn'],
+    primaryRoute: '/apps',
+    subRoutes: ['/apps/integrations', '/refer-stuvin', '/referrals'],
+  },
+  {
+    number: 14,
+    id: 'settings',
+    navIds: ['settings'],
+    primaryRoute: '/settings',
+    subRoutes: [
+      '/settings/ai-agent',
+      '/settings/custom-domain',
+      '/settings/data-export',
+      '/settings/lead-pipelines',
+      '/settings/messaging',
+      '/settings/portal',
+      '/account',
+    ],
+  },
+] as const
+
+export const SETTINGS_TABS = [
+  'general',
+  'info',
+  'wording',
+  'locations',
+  'team',
+  'customers',
+  'offerings',
+  'payments',
+  'taxes',
+  'policies',
+  'waivers',
+  'embeds',
+  'messaging',
+  'developer',
+  'ai-agent',
+] as const
+
+export const SETTINGS_SUBPAGES = [
+  '/settings/ai-agent',
+  '/settings/community-access-tiers',
+  '/settings/custom-domain',
+  '/settings/data-export',
+  '/settings/lead-pipelines',
+  '/settings/messaging',
+  '/settings/offerings',
+  '/settings/portal',
+] as const
+
+export const TOTAL_ROUTE_COUNTS = {
+  A: SUBSYSTEM_A_PUBLIC_AUTH_ROUTES.length, // 38
+  B: SUBSYSTEM_B_STUDIO_ROUTES.length, // 95
+  C: SUBSYSTEM_C_CUSTOMER_ROUTES.length, // 19
+  D: SUBSYSTEM_D_TEACHER_ROUTES.length, // 7
+  E: SUBSYSTEM_E_STAFF_ROUTES.length, // 6
+  F: SUBSYSTEM_F_ADMIN_ROUTES.length, // 35
+} as const

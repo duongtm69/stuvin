@@ -1,0 +1,24 @@
+{
+  "name": "@stuvin/crypto",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests"
+  },
+  "devDependencies": {
+    "@stuvin/typescript-config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}

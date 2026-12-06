@@ -1,0 +1,99 @@
+.header {
+  padding: 12px 32px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.brand > :first-child {
+  flex-shrink: 0;
+}
+
+.headerActions {
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.guest {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.guest > :last-child {
+  flex-shrink: 0;
+}
+
+.container {
+  max-width: 980px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+}
+
+.hostIdentity > :last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.panel {
+  min-width: 0;
+  padding: 28px 24px;
+  overflow-wrap: anywhere;
+}
+
+.panel input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .header {
+    padding: 12px 20px;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .panel {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 479px) {
+  .brand {
+    flex-basis: 100%;
+  }
+
+  .headerActions {
+    width: 100%;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .guest {
+    max-width: 60%;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .panel {
+    padding: 24px 16px;
+  }
+}

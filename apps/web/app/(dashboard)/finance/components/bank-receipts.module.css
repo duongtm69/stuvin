@@ -1,0 +1,25 @@
+.section { min-width: 0; color: var(--color-text-primary); }
+.section h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+.section h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+.section p { margin: 8px 0 16px; font-size: 14px; line-height: 1.6; }
+.heading, .receiptHeading { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 12px; }
+.heading > div { flex: 1 1 300px; }
+.balances { border: 1px solid var(--color-border); border-radius: 10px; padding: 20px; margin: 16px 0 24px; background: var(--color-surface); }
+.balances ul { display: flex; gap: 24px; flex-wrap: wrap; padding: 0; list-style: none; }
+.balances li { display: grid; gap: 6px; }
+.balances strong, .receiptHeading strong { font-size: 20px; }
+.balances span, .muted { color: var(--color-text-secondary); font-size: 13px; }
+.toolbar { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.toolbar label { display: grid; gap: 6px; flex: 1 1 240px; font-size: 13px; }
+.toolbar input, .toolbar select { width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 8px; color: inherit; background: var(--color-surface); }
+.list { list-style: none; padding: 0; margin: 0; }
+.list > li { border-bottom: 1px solid var(--color-border); padding: 20px 0; overflow-wrap: anywhere; }
+.status { padding: 4px 8px; border: 1px solid var(--color-border); border-radius: 6px; font-size: 13px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 16px; margin: 16px 0; }
+.facts div { min-width: 0; }
+.facts dt { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.facts dd { margin: 0; font-size: 14px; }
+.pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+.receiptActions { display: flex; flex-wrap: wrap; gap: 10px; }
+.receiptActions button { max-width: 100%; white-space: normal; }
+@media (max-width: 480px) { .balances { padding: 16px; } .facts { grid-template-columns: minmax(0,1fr); } }

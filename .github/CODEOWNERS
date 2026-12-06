@@ -1,0 +1,9 @@
+# STUVIN Code Owners — Critical Security, Schema, Finance & Infrastructure Paths
+* @duongtm69
+/packages/db/ @duongtm69
+/packages/auth/ @duongtm69
+/packages/finance/ @duongtm69
+/infrastructure/ @duongtm69
+/.github/ @duongtm69
+/LICENSE @duongtm69
+/COMMERCIAL-LICENSE.md @duongtm69

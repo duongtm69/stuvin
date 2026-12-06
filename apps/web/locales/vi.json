@@ -1,0 +1,83 @@
+{
+  "common": {
+    "dashboard": "Tổng quan",
+    "classes": "Lịch lớp",
+    "appointments": "Lịch hẹn dịch vụ",
+    "pos": "Bán hàng POS",
+    "customers": "Khách hàng",
+    "memberships": "Hội viên & Thẻ",
+    "marketing": "Marketing",
+    "analytics": "Báo cáo & AI",
+    "finance": "Tài chính",
+    "inbox": "Hộp thư",
+    "tasks": "Việc cần làm",
+    "community": "Cộng đồng",
+    "apps": "Ứng dụng",
+    "settings": "Cài đặt",
+    "search": "Tìm kiếm...",
+    "notifications": "Thông báo",
+    "logout": "Đăng xuất",
+    "save": "Lưu thay đổi",
+    "cancel": "Hủy bỏ",
+    "confirm": "Xác nhận",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "actions": "Thao tác",
+    "status": "Trạng thái",
+    "loading": "Đang tải...",
+    "empty": "Không có dữ liệu",
+    "error": "Đã xảy ra lỗi"
+  },
+  "dashboard": {
+    "title": "Bảng Điều Khiển Studio",
+    "welcome": "Chào mừng trở lại",
+    "todayClasses": "Ca tập hôm nay",
+    "activeMembers": "Hội viên đang hoạt động",
+    "todayRevenue": "Doanh thu hôm nay",
+    "tasksDue": "Việc cần xử lý",
+    "viewTasks": "Xem danh sách việc cần làm"
+  },
+  "tasks": {
+    "title": "Trung Tâm Việc Cần Làm (Operational Inbox)",
+    "subtitle": "Theo dõi và xử lý các tác vụ vận hành, thanh toán trễ hạn, duyệt học viên và CSKH",
+    "newTask": "Tạo việc mới",
+    "all": "Tất cả",
+    "pending": "Chờ xử lý",
+    "inProgress": "Đang làm",
+    "completed": "Đã hoàn thành",
+    "priority": {
+      "low": "Thấp",
+      "medium": "Trung bình",
+      "high": "Cao",
+      "urgent": "Khẩn cấp"
+    }
+  },
+  "pos": {
+    "title": "Điểm Bán Hàng & Thu Ngân (POS)",
+    "cart": "Giỏ hàng",
+    "checkout": "Thanh toán",
+    "salesHistory": "Lịch sử giao dịch",
+    "giftCard": "Thẻ quà tặng",
+    "discount": "Giảm giá",
+    "total": "Tổng cộng",
+    "receipt": "Hóa đơn thanh toán"
+  },
+  "memberships": {
+    "title": "Quản Lý Thẻ & Gói Tập",
+    "buy": "Mua gói",
+    "freeze": "Bảo lưu",
+    "unfreeze": "Mở bảo lưu",
+    "upgrade": "Nâng cấp gói",
+    "downgrade": "Hạ cấp gói",
+    "renew": "Gia hạn",
+    "cancel": "Hủy thẻ"
+  },
+  "customer": {
+    "dashboard": "Trang chủ học viên",
+    "upcomingClasses": "Lớp học sắp tới",
+    "myMemberships": "Thẻ tập của tôi",
+    "qrCheckin": "Mã QR Điểm Danh",
+    "wallet": "Ví điểm thưởng & Thẻ",
+    "switchStudio": "Đổi Studio"
+  }
+}

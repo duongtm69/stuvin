@@ -1,0 +1,51 @@
+{
+  "name": "@stuvin/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prisma schema, client, and tenant isolation extension",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:bootstrap:test-roles": "prisma db execute --file src/rls/bootstrap-test-roles.sql --schema prisma/schema.prisma",
+    "db:apply:rls": "prisma db execute --file src/rls/apply-rls.sql --schema prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:seed": "tsx src/seed.ts",
+    "db:seed:plans": "tsx src/seed-plan-quotas.ts",
+    "db:seed:blog": "tsx prisma/seed-blog.ts",
+    "db:seed:demo:reset": "tsx src/seed-clean-production.ts",
+    "db:seed:demo": "tsx src/seed-production-system.ts",
+    "db:seed:e2e": "tsx src/seed-e2e.ts",
+    "db:seed:pilot": "tsx src/seed-pilot-studio.ts",
+    "db:seed:password": "tsx src/seed-pilot-password.ts",
+    "seed:acceptance": "tsx prisma/seed-acceptance-dataset.ts && tsx prisma/migrate-p1-4-workspaces.ts",
+    "seed:acceptance:reset": "tsx prisma/seed-acceptance-dataset.ts --reset && tsx prisma/migrate-p1-4-workspaces.ts",
+    "seed:rc1": "tsx src/seed-rc1-acceptance.ts",
+    "seed:multi-customer": "tsx prisma/seed-multi-studio-customer.ts",
+    "db:reset": "prisma migrate reset --force",
+    "db:studio": "prisma studio",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma",
+    "seed": "tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "@stuvin/crypto": "workspace:*",
+    "bcryptjs": "^3.0.3",
+    "prisma": "^6.0.0"
+  },
+  "devDependencies": {
+    "@stuvin/eslint-config": "workspace:*",
+    "@stuvin/typescript-config": "workspace:*",
+    "@types/bcryptjs": "^3.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,105 @@
+import { describe, it, expect, beforeEach } from 'vitest'
+import { prisma } from '../src/index'
+import { backfillCustomerProfiles } from '../src/backfill-customer-profiles'
+
+describe('Backfill Concurrency & Rollback Tests', () => {
+  const orgA = 'org_backfill_a'
+
+  beforeEach(async () => {
+    await prisma.customerStudentRelationship.deleteMany({
+      where: {
+        OR: [
+          { organizationId: orgA },
+          { student: { organizationId: orgA } },
+          { customer: { organizationId: orgA } }
+        ]
+      }
+    })
+    await prisma.student.updateMany({ where: { organizationId: orgA }, data: { customerProfileId: null } })
+    await prisma.student.deleteMany({ where: { organizationId: orgA } })
+    await prisma.customerProfile.deleteMany({ where: { organizationId: orgA } })
+  })
+
+  it('handles two-runner concurrency gracefully and produces identical totals', async () => {
+    // 1. Setup unbridged students
+    await prisma.student.createMany({
+      data: Array.from({ length: 15 }).map((_, i) => ({
+        id: `student_${i}`,
+        organizationId: orgA,
+        fullName: `Student ${i}`,
+        status: 'ACTIVE'
+      }))
+    })
+
+    // 2. Run backfill concurrently in two "runners"
+    const [result1, result2] = await Promise.allSettled([
+      backfillCustomerProfiles(orgA),
+      backfillCustomerProfiles(orgA)
+    ])
+
+    // Wait for resolution. One or both might succeed.
+    // The key is that the end state should have 0 unbridged students
+    // and exactly 15 customer profiles and 15 SELF relationships.
+    expect(result1.status === 'fulfilled' || result2.status === 'fulfilled').toBe(true)
+
+    const unbridged = await prisma.student.count({
+      where: { customerProfileId: null, organizationId: orgA }
+    })
+    expect(unbridged).toBe(0)
+
+    const profilesCount = await prisma.customerProfile.count({
+      where: { organizationId: orgA }
+    })
+    expect(profilesCount).toBe(15)
+
+    const relationshipsCount = await prisma.customerStudentRelationship.count({
+      where: { organizationId: orgA, relationshipType: 'SELF', status: 'ACTIVE' }
+    })
+    expect(relationshipsCount).toBe(15)
+  })
+
+  it('rolls back partial failures cleanly if constraints are violated', async () => {
+    // 1. Setup one unbridged student
+    const student = await prisma.student.create({
+      data: {
+        organizationId: orgA,
+        fullName: 'Student Rollback',
+        status: 'ACTIVE'
+      }
+    })
+
+    // 2. Pre-create a conflicting profile with the same code (forcing P2002 if the script tries to create it)
+    // Wait, CustomerProfile 'code' is not currently unique in DB? Let's check schema.
+    // If it's not unique, we can force a failure by simulating a bad write, but for now we'll just check if it recovers.
+    // Let's create a CustomerStudentRelationship with the same studentId and type=SELF, but different CustomerProfile
+    const conflictingProfile = await prisma.customerProfile.create({
+      data: {
+        organizationId: orgA,
+        fullName: 'Conflicting Profile',
+      }
+    })
+    await prisma.customerStudentRelationship.create({
+      data: {
+        organizationId: orgA,
+        customerId: conflictingProfile.id,
+        studentId: student.id,
+        relationshipType: 'SELF',
+        status: 'ACTIVE',
+      }
+    })
+
+    // 3. Run backfill. It should attempt to create a CustomerProfile, update student pointer, and create relationship.
+    // The relationship creation will fail due to the partial unique constraint on studentId where relationshipType='SELF' AND status='ACTIVE'.
+    // The transaction should rollback the CustomerProfile creation and Student pointer update.
+    await expect(backfillCustomerProfiles(orgA)).rejects.toThrow()
+
+    // 4. Verify rollback
+    const reloadedStudent = await prisma.student.findUnique({ where: { id: student.id } })
+    expect(reloadedStudent?.customerProfileId).toBeNull() // Pointer update rolled back
+
+    const profilesCount = await prisma.customerProfile.count({
+      where: { organizationId: orgA, fullName: 'Student Rollback' }
+    })
+    expect(profilesCount).toBe(0) // CustomerProfile creation rolled back
+  })
+})

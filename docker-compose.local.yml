@@ -1,0 +1,49 @@
+# docker-compose.local.yml — Local development only
+# Chỉ chạy Postgres + Redis. Next.js dev chạy trực tiếp bằng `pnpm dev`.
+# Không có Nginx, không có SSL — trình duyệt tự coi *.localhost là secure context.
+#
+# Usage:
+#   docker compose -f docker-compose.local.yml up -d
+#   docker compose -f docker-compose.local.yml down
+#   docker compose -f docker-compose.local.yml logs -f
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: stuvin_local_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: stuvin_dev
+      POSTGRES_USER: stuvin
+      POSTGRES_PASSWORD: localdev
+    ports:
+      - "5434:5432"
+    volumes:
+      - stuvin_local_postgres:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stuvin -d stuvin_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: stuvin_local_redis
+    restart: unless-stopped
+    # No password for local dev — simpler DX
+    ports:
+      - "6379:6379"
+    volumes:
+      - stuvin_local_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  stuvin_local_postgres:
+    driver: local
+  stuvin_local_redis:
+    driver: local

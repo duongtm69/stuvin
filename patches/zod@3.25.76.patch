@@ -1,0 +1,210 @@
+diff --git a/v3/types.js b/v3/types.js
+--- a/v3/types.js
++++ b/v3/types.js
+@@ -1769,6 +1769,7 @@
+                     exact: true,
+                     message: def.exactLength.message,
+                 });
++                if (tooBig) return INVALID;
+                 status.dirty();
+             }
+         }
+@@ -1795,7 +1796,7 @@
+                     exact: false,
+                     message: def.maxLength.message,
+                 });
+-                status.dirty();
++                return INVALID;
+             }
+         }
+         if (ctx.common.async) {
+@@ -2814,7 +2815,7 @@
+                     exact: false,
+                     message: def.maxSize.message,
+                 });
+-                status.dirty();
++                return INVALID;
+             }
+         }
+         const valueType = this._def.valueType;
+diff --git a/v3/types.cjs b/v3/types.cjs
+--- a/v3/types.cjs
++++ b/v3/types.cjs
+@@ -1790,6 +1790,7 @@
+                     exact: true,
+                     message: def.exactLength.message,
+                 });
++                if (tooBig) return parseUtil_js_1.INVALID;
+                 status.dirty();
+             }
+         }
+@@ -1816,7 +1817,7 @@
+                     exact: false,
+                     message: def.maxLength.message,
+                 });
+-                status.dirty();
++                return parseUtil_js_1.INVALID;
+             }
+         }
+         if (ctx.common.async) {
+@@ -2843,7 +2844,7 @@
+                     exact: false,
+                     message: def.maxSize.message,
+                 });
+-                status.dirty();
++                return parseUtil_js_1.INVALID;
+             }
+         }
+         const valueType = this._def.valueType;
+diff --git a/src/v3/types.ts b/src/v3/types.ts
+--- a/src/v3/types.ts
++++ b/src/v3/types.ts
+@@ -2263,6 +2263,7 @@
+           exact: true,
+           message: def.exactLength.message,
+         });
++        if (tooBig) return INVALID;
+         status.dirty();
+       }
+     }
+@@ -2291,7 +2292,7 @@
+           exact: false,
+           message: def.maxLength.message,
+         });
+-        status.dirty();
++        return INVALID;
+       }
+     }
+ 
+@@ -3723,7 +3724,7 @@
+           exact: false,
+           message: def.maxSize.message,
+         });
+-        status.dirty();
++        return INVALID;
+       }
+     }
+ 
+diff --git a/v4/core/schemas.js b/v4/core/schemas.js
+--- a/v4/core/schemas.js
++++ b/v4/core/schemas.js
+@@ -5,6 +5,29 @@
+ import * as regexes from "./regexes.js";
+ import * as util from "./util.js";
+ import { version } from "./versions.js";
++// GHSA-mrhx-c7xc-m3w5: reject leading collection upper bounds before allocating child results.
++// Adapted from the upstream size gate; a custom/overwrite check ends the leading bounds.
++function rejectOversizedCollection(payload, inst, defChecks) {
++    const value = payload.value, type = inst._zod.def.type;
++    const size = type === "array" && Array.isArray(value) ? value.length
++        : type === "set" && value instanceof Set ? value.size
++        : type === "map" && value instanceof Map ? value.size : -1;
++    if (size < 0) return false;
++    for (const check of defChecks) {
++        const def = check._zod.def;
++        if (!["min_length", "max_length", "length_equals", "min_size", "max_size", "size_equals"].includes(def.check)) break;
++        const maximum = def.maximum ?? def.length ?? def.size;
++        if (maximum === undefined || size <= maximum || (def.when && !def.when(payload))) continue;
++        const before = payload.issues.length;
++        check._zod.check(payload);
++        if (payload.issues.length > before) {
++            payload.issues[before].continue = false;
++            return true;
++        }
++    }
++    return false;
++}
++
+ export const $ZodType = /*@__PURE__*/ core.$constructor("$ZodType", (inst, def) => {
+     var _a;
+     inst ?? (inst = {});
+@@ -74,6 +97,7 @@
+             return payload;
+         };
+         inst._zod.run = (payload, ctx) => {
++            if (rejectOversizedCollection(payload, inst, checks)) return payload;
+             const result = inst._zod.parse(payload, ctx);
+             if (result instanceof Promise) {
+                 if (ctx.async === false)
+diff --git a/v4/core/schemas.cjs b/v4/core/schemas.cjs
+--- a/v4/core/schemas.cjs
++++ b/v4/core/schemas.cjs
+@@ -35,6 +35,29 @@
+ const regexes = __importStar(require("./regexes.cjs"));
+ const util = __importStar(require("./util.cjs"));
+ const versions_js_1 = require("./versions.cjs");
++// GHSA-mrhx-c7xc-m3w5: reject leading collection upper bounds before allocating child results.
++// Adapted from the upstream size gate; a custom/overwrite check ends the leading bounds.
++function rejectOversizedCollection(payload, inst, defChecks) {
++    const value = payload.value, type = inst._zod.def.type;
++    const size = type === "array" && Array.isArray(value) ? value.length
++        : type === "set" && value instanceof Set ? value.size
++        : type === "map" && value instanceof Map ? value.size : -1;
++    if (size < 0) return false;
++    for (const check of defChecks) {
++        const def = check._zod.def;
++        if (!["min_length", "max_length", "length_equals", "min_size", "max_size", "size_equals"].includes(def.check)) break;
++        const maximum = def.maximum ?? def.length ?? def.size;
++        if (maximum === undefined || size <= maximum || (def.when && !def.when(payload))) continue;
++        const before = payload.issues.length;
++        check._zod.check(payload);
++        if (payload.issues.length > before) {
++            payload.issues[before].continue = false;
++            return true;
++        }
++    }
++    return false;
++}
++
+ exports.$ZodType = core.$constructor("$ZodType", (inst, def) => {
+     var _a;
+     inst ?? (inst = {});
+@@ -104,6 +127,7 @@
+             return payload;
+         };
+         inst._zod.run = (payload, ctx) => {
++            if (rejectOversizedCollection(payload, inst, checks)) return payload;
+             const result = inst._zod.parse(payload, ctx);
+             if (result instanceof Promise) {
+                 if (ctx.async === false)
+diff --git a/src/v4/core/schemas.ts b/src/v4/core/schemas.ts
+--- a/src/v4/core/schemas.ts
++++ b/src/v4/core/schemas.ts
+@@ -169,6 +169,29 @@
+   // _zod: T;
+ }
+ 
++// GHSA-mrhx-c7xc-m3w5: reject leading collection upper bounds before allocating child results.
++// Adapted from the upstream size gate; a custom/overwrite check ends the leading bounds.
++function rejectOversizedCollection(payload: ParsePayload, inst: $ZodType, defChecks: checks.$ZodCheck<never>[]) {
++    const value = payload.value, type = inst._zod.def.type;
++    const size = type === "array" && Array.isArray(value) ? value.length
++        : type === "set" && value instanceof Set ? value.size
++        : type === "map" && value instanceof Map ? value.size : -1;
++    if (size < 0) return false;
++    for (const check of defChecks) {
++        const def = check._zod.def as { check: string; maximum?: number; length?: number; size?: number; when?: (payload: ParsePayload) => boolean };
++        if (!["min_length", "max_length", "length_equals", "min_size", "max_size", "size_equals"].includes(def.check)) break;
++        const maximum = def.maximum ?? def.length ?? def.size;
++        if (maximum === undefined || size <= maximum || (def.when && !def.when(payload))) continue;
++        const before = payload.issues.length;
++        check._zod.check(payload as ParsePayload<never>);
++        if (payload.issues.length > before) {
++            (payload.issues[before] as { continue?: boolean }).continue = false;
++            return true;
++        }
++    }
++    return false;
++}
++
+ export const $ZodType: core.$constructor<$ZodType> = /*@__PURE__*/ core.$constructor("$ZodType", (inst, def) => {
+   inst ??= {} as any;
+ 
+@@ -242,6 +265,7 @@
+     };
+ 
+     inst._zod.run = (payload, ctx) => {
++            if (rejectOversizedCollection(payload, inst, checks)) return payload;
+       const result = inst._zod.parse(payload, ctx);
+ 
+       if (result instanceof Promise) {

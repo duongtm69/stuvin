@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "InvoiceSourceType" ADD VALUE IF NOT EXISTS 'POS_CHECKOUT';

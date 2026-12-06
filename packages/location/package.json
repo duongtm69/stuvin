@@ -1,0 +1,42 @@
+{
+  "name": "@stuvin/location",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "eslint src --ext .ts",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@stuvin/auth": "workspace:*",
+    "@stuvin/db": "workspace:*",
+    "@stuvin/events": "workspace:*",
+    "@stuvin/finance": "workspace:*",
+    "@stuvin/offering": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "@stuvin/typescript-config": "workspace:*",
+    "@stuvin/eslint-config": "workspace:*",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./paid-appointment-fulfillment": "./src/paid-appointment-fulfillment.ts",
+    "./appointment-catalog-contract": "./src/appointment-catalog.contract.ts",
+    "./appointment-quote": "./src/appointment-quote.ts",
+    "./appointment-board-timezone": "./src/appointment-board-timezone.ts",
+    "./appointment-availability": "./src/appointment-availability.service.ts",
+    "./appointment-availability-contract": "./src/appointment-availability.contract.ts",
+    "./appointment-catalog": "./src/appointment-catalog.service.ts",
+    "./appointment-board-contract": "./src/appointment-board.contract.ts",
+    "./appointment-board": "./src/appointment-board.service.ts",
+    "./appointment-board-configuration-contract": "./src/appointment-board-configuration.contract.ts",
+    "./appointment-board-configuration": "./src/appointment-board-configuration.service.ts"
+  }
+}

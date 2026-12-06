@@ -1,0 +1,29 @@
+name: Feature Request
+description: Propose a new feature or improvement for STUVIN
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an improvement or studio workflow capability for **STUVIN**.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve for studios?
+      description: Describe the studio workflow, pain point, or use case.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should this work in STUVIN (Studio Dashboard, Customer Portal, API, or Mobile)?
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to open a Pull Request for this feature

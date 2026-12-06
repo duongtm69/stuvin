@@ -1,0 +1,15 @@
+{
+  "extends": "@stuvin/typescript-config/react-library.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx", "index.ts", "app.config.ts"],
+  "exclude": ["node_modules", "dist", "android", "ios", ".expo"]
+}

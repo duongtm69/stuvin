@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a bug in STUVIN Community or STUVIN Cloud
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **STUVIN**!
+        For security vulnerabilities, please DO NOT open a public issue — email `security@stuvin.com` (see `SECURITY.md`).
+  - type: dropdown
+    id: edition
+    attributes:
+      label: STUVIN Edition
+      options:
+        - STUVIN Community (Self-Hosted)
+        - STUVIN Cloud (stuvin.com)
+        - Local Development
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: OS, Node.js version, Docker/PostgreSQL version, or browser.

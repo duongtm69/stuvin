@@ -1,0 +1,106 @@
+{
+  "name": "stuvin",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=web",
+    "dev:worker": "turbo run dev --filter=@stuvin/worker",
+    "dev:services": "turbo run dev --filter=web --filter=@stuvin/worker",
+    "kill:ports": "lsof -ti :4000,4001,8081 | xargs kill -9 2>/dev/null || true",
+    "lint": "eslint .",
+    "lint:ci": "eslint . --quiet",
+    "lint:boundaries": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "check-types": "turbo run check-types",
+    "check-types:ci": "turbo run check-types --concurrency=1",
+    "test": "turbo run test",
+    "test:ci": "turbo run test --concurrency=1 --continue",
+    "test:dependency-consumers": "node --require=./scripts/block-test-http-egress.cjs --test scripts/expo-tar-security.test.mjs scripts/dependency-consumer-security.test.mjs scripts/dependency-unreleased-security.test.mjs scripts/dependency-tooling-security.test.mjs scripts/dependency-validation-mail-security.test.mjs scripts/dependency-build-cancellation-security.test.mjs",
+    "seed:acceptance": "pnpm --filter @stuvin/db seed:acceptance",
+    "seed:acceptance:reset": "pnpm --filter @stuvin/db seed:acceptance:reset",
+    "seed:demo": "pnpm --filter @stuvin/db db:seed:demo",
+    "db:generate": "turbo run db:generate",
+    "db:migrate": "turbo run db:migrate",
+    "clean": "rm -rf .turbo apps/*/.next apps/*/.turbo packages/*/.turbo"
+  },
+  "devDependencies": {
+    "@stuvin/eslint-config": "workspace:*",
+    "eslint": "^9.39.1",
+    "prettier": "^3.7.4",
+    "tsx": "^4.23.5",
+    "turbo": "^2.10.8",
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "shell-quote": "^1.11.0",
+      "micromatch@>=4.0.0 <4.0.8": "4.0.8",
+      "ajv@>=6.0.0 <6.14.0": "6.14.0",
+      "flatted@>=3.0.0 <3.4.2": "3.4.2",
+      "@humanfs/node@>=0.16.0 <0.16.8": "0.16.8",
+      "source-map-js@>=1.0.0 <1.2.2": "1.2.2",
+      "postcss@>=8.0.0 <8.5.30": "8.5.30",
+      "js-yaml@>=3.0.0 <3.15.2": "3.15.2",
+      "js-yaml@>=4.0.0 <4.3.2": "4.3.2",
+      "minimatch@>=3.0.0 <3.1.4": "3.1.4",
+      "minimatch@>=9.0.0 <9.0.7": "9.0.7",
+      "brace-expansion@>=1.0.0 <1.1.21": "1.1.21",
+      "brace-expansion@>=2.0.0 <2.1.7": "2.1.7",
+      "picomatch@>=2.0.0 <2.3.2": "2.3.2",
+      "picomatch@>=4.0.0 <4.0.4": "4.0.4",
+      "undici@>=6.0.0 <6.29.1": "6.29.1",
+      "zod@>=4.0.0 <4.6.6": "4.6.6",
+      "compression@>=1.0.0 <1.8.2": "1.8.2",
+      "qs@>=6.0.0 <6.16.1": "6.16.1",
+      "node-forge@>=1.0.0 <1.4.1": "1.4.1",
+      "@xmldom/xmldom@>=0.9.0 <0.9.12": "0.9.12",
+      "@expo/plist@0.2.2>@xmldom/xmldom": "0.8.15",
+      "@prisma/config@6.19.3>deepmerge-ts": "8.0.0",
+      "metro@0.81.5>image-size": "2.0.3",
+      "cosmiconfig@5.2.1>js-yaml": "4.3.2",
+      "xcode@3.0.1>uuid": "11.1.1",
+      "@expo/rudder-sdk-node@1.1.1>uuid": "11.1.1",
+      "@expo/bunyan@4.0.1>uuid": "11.1.1",
+      "@istanbuljs/load-nyc-config@1.1.0>js-yaml": "4.3.2",
+      "@expo/cli@0.22.28>tar": "7.5.22",
+      "cacache@18.0.4>tar": "7.5.22"
+    },
+    "patchedDependencies": {
+      "@expo/cli@0.22.28": "patches/@expo__cli@0.22.28.patch",
+      "metro@0.81.5": "patches/metro@0.81.5.patch",
+      "cosmiconfig@5.2.1": "patches/cosmiconfig@5.2.1.patch",
+      "braces@3.0.3": "patches/braces@3.0.3.patch",
+      "zod@3.25.76": "patches/zod@3.25.76.patch",
+      "glob@10.5.0": "patches/glob@10.5.0.patch",
+      "minimatch@9.0.7": "patches/minimatch@9.0.7.patch",
+      "deepmerge@4.3.1": "patches/deepmerge@4.3.1.patch"
+    },
+    "packageExtensions": {
+      "expo-image@2.0.7": {
+        "peerDependencies": {
+          "@types/react": "*"
+        },
+        "peerDependenciesMeta": {
+          "@types/react": {
+            "optional": true
+          }
+        }
+      },
+      "better-call@1.4.0": {
+        "dependencies": {
+          "zod": "^4.6.6"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@types/sanitize-html": "^2.16.1",
+    "sanitize-html": "^2.18.0"
+  }
+}

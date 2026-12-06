@@ -1,0 +1,93 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Local env files
+.env
+.env.*
+!.env.example
+!.env.local.example
+!.env.community.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
+# Build Outputs
+.next/
+out/
+build
+dist
+.expo/
+
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.DS_Store
+*.pem
+
+# STUVIN specific
+.env
+.env.local
+.env.production
+guardrails-report.json
+*.log
+
+
+# Prisma
+packages/db/node_modules
+packages/db/dist
+
+# Build outputs
+dist/
+.next/
+.next-qa-*/
+
+# Test coverage
+coverage/
+
+# macOS
+.DS_Store
+
+# Docker
+nginx/certs/
+
+# Playwright & E2E
+playwright-report/
+test-results/
+blob-report/
+.playwright-cli/
+output/
+
+# Database dumps & backups
+*.dump
+*.sql
+*.sql.gz
+*.sql.gz.sha256
+backups/
+!packages/db/prisma/migrations/**/*.sql
+!packages/db/src/rls/**/*.sql
+!infrastructure/**/*.sql
+
+# Scratch ephemeral artifacts
+scratch/
+**/scratch/
+--header
+--output
+

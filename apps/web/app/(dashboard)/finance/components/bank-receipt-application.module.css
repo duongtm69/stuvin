@@ -1,0 +1,29 @@
+.dialog { width: min(680px, calc(100vw - 32px)); max-width: 100%; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--color-border); border-radius: 14px; color: var(--color-text-primary); background: var(--color-surface); }
+.dialog::backdrop { background: rgb(0 0 0 / 50%); }
+.dialogHeader { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: 20px; border-bottom: 1px solid var(--color-border); }
+.dialogHeader h3 { margin: 0; font-size: 18px; line-height: 1.5; }
+.dialogHeader button { flex: none; padding: 0 8px; border: 0; font-size: 24px; line-height: 1.2; color: inherit; background: none; cursor: pointer; }
+.dialogBody { padding: 20px; overflow-wrap: anywhere; }
+.dialogBody p, .notice p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; }
+.form { display: grid; gap: 16px; margin: 20px 0; }
+.form label, .cancellation label { display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
+.form input:not([type='checkbox']), .form select, .form textarea, .cancellation textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 8px; color: inherit; background: var(--color-surface); font: inherit; }
+.form textarea, .cancellation textarea { min-height: 88px; resize: vertical; }
+.form .check { display: flex; align-items: start; gap: 10px; }
+.check input { flex: none; margin-top: 4px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin: 0 0 16px; }
+.facts div { min-width: 0; }
+.facts dt { margin-bottom: 6px; font-size: 12px; color: var(--color-text-secondary); }
+.facts dd { margin: 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.actions button, .notice button, .history button, .cancellation button { max-width: 100%; white-space: normal; }
+.notice { padding: 16px; margin: 12px 0; border: 1px solid var(--color-border); border-radius: 8px; overflow-wrap: anywhere; }
+.history, .cancellation { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border); }
+.history h4, .cancellation h4 { margin: 0 0 12px; font-size: 15px; }
+.cancellation label { margin-bottom: 14px; }
+.history ol { list-style: none; padding: 0; margin: 0; }
+.history li { display: grid; justify-items: start; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--color-border); font-size: 14px; }
+.history li span { color: var(--color-text-secondary); font-size: 12px; }
+.history li p { white-space: pre-wrap; margin: 0; }
+.error { margin-top: 16px !important; color: var(--state-danger-text); }
+@media (max-width: 480px) { .facts { grid-template-columns: minmax(0, 1fr); } .dialogHeader, .dialogBody { padding: 16px; } .actions { align-items: stretch; } .actions button { flex: 1 1 180px; } }

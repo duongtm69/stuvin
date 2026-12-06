@@ -1,0 +1,38 @@
+{
+  "name": "@stuvin/worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BullMQ worker process for background jobs (payroll, notifications, exports)",
+  "main": "./src/index.ts",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests --no-file-parallelism"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "@stuvin/analytics": "workspace:*",
+    "@stuvin/class": "workspace:*",
+    "@stuvin/db": "workspace:*",
+    "@stuvin/finance": "workspace:*",
+    "@stuvin/inbox": "workspace:*",
+    "@stuvin/location": "workspace:*",
+    "@stuvin/marketing": "workspace:*",
+    "@stuvin/notification": "workspace:*",
+    "@stuvin/pos": "workspace:*",
+    "bullmq": "^5.0.0"
+  },
+  "devDependencies": {
+    "@stuvin/auth": "workspace:*",
+    "@stuvin/crypto": "workspace:*",
+    "@stuvin/events": "workspace:*",
+    "@stuvin/typescript-config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}

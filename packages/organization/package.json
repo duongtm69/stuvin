@@ -1,0 +1,47 @@
+{
+  "name": "@stuvin/organization",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./org-preferences": "./src/org-preferences.ts",
+    "./organization-types": "./src/organization.types.ts",
+    "./network-pass-contract": "./src/network-pass-agreement.contract.ts",
+    "./network-pass-agreements": "./src/network-pass-agreement.service.ts",
+    "./network-pass-eligibility-contract": "./src/network-pass-eligibility.contract.ts",
+    "./network-pass-eligibility": "./src/network-pass-eligibility.service.ts",
+    "./network-pass-link-vault": "./src/network-pass-link-vault.ts",
+    "./network-pass-eligibility-disposition": "./src/network-pass-eligibility-disposition.ts",
+    "./network-pass-eligibility-http": "./src/network-pass-eligibility-http.ts",
+    "./network-pass-purchase-contract": "./src/network-pass-purchase.contract.ts",
+    "./network-pass-purchase-currency": "./src/network-pass-purchase-currency.ts",
+    "./network-pass-purchase": "./src/network-pass-purchase.service.ts",
+    "./network-pass-purchase-policy": "./src/network-pass-purchase-policy.service.ts",
+    "./network-pass-purchase-policy-contract": "./src/network-pass-purchase-policy.contract.ts",
+    "./network-pass-purchase-parties": "./src/network-pass-purchase-parties.service.ts",
+    "./network-pass-purchase-parties-contract": "./src/network-pass-purchase-parties.contract.ts"
+  },
+  "scripts": {
+    "lint": "eslint src --ext .ts",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@stuvin/db": "workspace:*",
+    "@stuvin/auth": "workspace:*",
+    "@stuvin/redis": "workspace:*",
+    "@stuvin/customer": "workspace:*",
+    "stripe": "^17.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "@stuvin/typescript-config": "workspace:*",
+    "@stuvin/eslint-config": "workspace:*",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "extends": "@stuvin/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": ".next/cache/.tsbuildinfo",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "strictNullChecks": true,
+    "baseUrl": ".",
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react-dom": ["./node_modules/@types/react-dom"],
+      "@/*": ["./*"],
+      "@stuvin/crypto": ["../../packages/crypto/src/index.ts"],
+      "@stuvin/crypto/*": ["../../packages/crypto/src/*"],
+      "@stuvin/organization": ["../../packages/organization/src/index.ts"],
+      "@stuvin/organization/*": ["../../packages/organization/src/*"],
+      "@stuvin/team": ["../../packages/team/src/index.ts"],
+      "@stuvin/team/*": ["../../packages/team/src/*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    "next.config.js",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

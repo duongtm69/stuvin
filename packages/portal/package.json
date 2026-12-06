@@ -1,0 +1,34 @@
+{
+  "name": "@stuvin/portal",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "lint": "eslint src --ext .ts",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --exclude=**/dist/** --passWithNoTests",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@stuvin/auth": "workspace:*",
+    "@stuvin/class": "workspace:*",
+    "@stuvin/credit": "workspace:*",
+    "@stuvin/customer": "workspace:*",
+    "@stuvin/db": "workspace:*",
+    "@stuvin/entitlement": "workspace:*",
+    "@stuvin/events": "workspace:*",
+    "@stuvin/finance": "workspace:*",
+    "@stuvin/location": "workspace:*",
+    "@stuvin/offering": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "@stuvin/eslint-config": "workspace:*",
+    "@stuvin/typescript-config": "workspace:*",
+    "typescript": "5.9.2",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.12"
+  }
+}

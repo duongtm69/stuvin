@@ -1,0 +1,83 @@
+{
+  "common": {
+    "dashboard": "Dashboard",
+    "classes": "Classes",
+    "appointments": "Service Appointments",
+    "pos": "POS Terminal",
+    "customers": "Customers",
+    "memberships": "Memberships & Passes",
+    "marketing": "Marketing",
+    "analytics": "Analytics & AI",
+    "finance": "Finance",
+    "inbox": "Inbox",
+    "tasks": "Task Center",
+    "community": "Community",
+    "apps": "Apps Marketplace",
+    "settings": "Settings",
+    "search": "Search...",
+    "notifications": "Notifications",
+    "logout": "Sign Out",
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "delete": "Delete",
+    "actions": "Actions",
+    "status": "Status",
+    "loading": "Loading...",
+    "empty": "No data found",
+    "error": "An error occurred"
+  },
+  "dashboard": {
+    "title": "Studio Dashboard",
+    "welcome": "Welcome back",
+    "todayClasses": "Today's Classes",
+    "activeMembers": "Active Members",
+    "todayRevenue": "Today's Revenue",
+    "tasksDue": "Action Required",
+    "viewTasks": "View Task Inbox"
+  },
+  "tasks": {
+    "title": "Operational Task Inbox",
+    "subtitle": "Track and resolve operational tasks, overdue payments, approvals, and follow-ups",
+    "newTask": "New Task",
+    "all": "All Tasks",
+    "pending": "Pending",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "priority": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "urgent": "Urgent"
+    }
+  },
+  "pos": {
+    "title": "POS Terminal",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "salesHistory": "Sales History",
+    "giftCard": "Gift Card",
+    "discount": "Discount",
+    "total": "Total",
+    "receipt": "Receipt"
+  },
+  "memberships": {
+    "title": "Memberships & Passes",
+    "buy": "Buy Pass",
+    "freeze": "Freeze",
+    "unfreeze": "Unfreeze",
+    "upgrade": "Upgrade",
+    "downgrade": "Downgrade",
+    "renew": "Renew",
+    "cancel": "Cancel"
+  },
+  "customer": {
+    "dashboard": "Member Portal",
+    "upcomingClasses": "Upcoming Classes",
+    "myMemberships": "My Passes",
+    "qrCheckin": "QR Check-in Pass",
+    "wallet": "Member Wallet",
+    "switchStudio": "Switch Studio"
+  }
+}

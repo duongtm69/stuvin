@@ -1,0 +1,86 @@
+diff --git a/dist/commonjs/index.d.ts b/dist/commonjs/index.d.ts
+index e725c0df228cb62ffea4be6fc950bb3efde0ec68..ab8cb72dd0e79ca1259f2b6a1e72f67df836f6f7 100644
+--- a/dist/commonjs/index.d.ts
++++ b/dist/commonjs/index.d.ts
+@@ -19,6 +19,8 @@ export interface MinimatchOptions {
+     flipNegate?: boolean;
+     preserveMultipleSlashes?: boolean;
+     optimizationLevel?: number;
++    /** Bounds optimizationLevel2 generated patterns; default100000. */
++    braceExpandMax?: number;
+     platform?: Platform;
+     windowsNoMagicRoot?: boolean;
+     maxGlobstarRecursion?: number;
+diff --git a/dist/commonjs/index.js b/dist/commonjs/index.js
+index 0d369b72723798a64d4cc1077ef796b380a7c4df..4e0bed9d1f1a7ca175ef8d3acc96c1c77858f1c5 100644
+--- a/dist/commonjs/index.js
++++ b/dist/commonjs/index.js
+@@ -443,6 +443,7 @@ class Minimatch {
+     // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
+     // this WOULD be allowed if ** did follow symlinks, or * didn't
+     firstPhasePreProcess(globParts) {
++        const { braceExpandMax = 100000 } = this.options;
+         let didSomething = false;
+         do {
+             didSomething = false;
+@@ -470,7 +471,8 @@ class Minimatch {
+                         p === '..' ||
+                         !p2 ||
+                         p2 === '.' ||
+-                        p2 === '..') {
++                        p2 === '..' ||
++                        globParts.length >= braceExpandMax) {
+                         continue;
+                     }
+                     didSomething = true;
+@@ -527,6 +529,7 @@ class Minimatch {
+     // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
+     // ^-- not valid because ** doens't follow symlinks
+     secondPhasePreProcess(globParts) {
++        if (globParts.length > 1000) return globParts;
+         for (let i = 0; i < globParts.length - 1; i++) {
+             for (let j = i + 1; j < globParts.length; j++) {
+                 const matched = this.partsMatch(globParts[i], globParts[j], !this.preserveMultipleSlashes);
+diff --git a/dist/esm/index.d.ts b/dist/esm/index.d.ts
+index e725c0df228cb62ffea4be6fc950bb3efde0ec68..ab8cb72dd0e79ca1259f2b6a1e72f67df836f6f7 100644
+--- a/dist/esm/index.d.ts
++++ b/dist/esm/index.d.ts
+@@ -19,6 +19,8 @@ export interface MinimatchOptions {
+     flipNegate?: boolean;
+     preserveMultipleSlashes?: boolean;
+     optimizationLevel?: number;
++    /** Bounds optimizationLevel2 generated patterns; default100000. */
++    braceExpandMax?: number;
+     platform?: Platform;
+     windowsNoMagicRoot?: boolean;
+     maxGlobstarRecursion?: number;
+diff --git a/dist/esm/index.js b/dist/esm/index.js
+index ee135f04cd6bb8000fd55e29db7212b305ebb566..1f7e9a5b878e06c0875521bdfa9dba3f1b2d0dd4 100644
+--- a/dist/esm/index.js
++++ b/dist/esm/index.js
+@@ -434,6 +434,7 @@ export class Minimatch {
+     // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
+     // this WOULD be allowed if ** did follow symlinks, or * didn't
+     firstPhasePreProcess(globParts) {
++        const { braceExpandMax = 100000 } = this.options;
+         let didSomething = false;
+         do {
+             didSomething = false;
+@@ -461,7 +462,8 @@ export class Minimatch {
+                         p === '..' ||
+                         !p2 ||
+                         p2 === '.' ||
+-                        p2 === '..') {
++                        p2 === '..' ||
++                        globParts.length >= braceExpandMax) {
+                         continue;
+                     }
+                     didSomething = true;
+@@ -518,6 +520,7 @@ export class Minimatch {
+     // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
+     // ^-- not valid because ** doens't follow symlinks
+     secondPhasePreProcess(globParts) {
++        if (globParts.length > 1000) return globParts;
+         for (let i = 0; i < globParts.length - 1; i++) {
+             for (let j = i + 1; j < globParts.length; j++) {
+                 const matched = this.partsMatch(globParts[i], globParts[j], !this.preserveMultipleSlashes);
