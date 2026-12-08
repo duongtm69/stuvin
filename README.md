@@ -2,12 +2,14 @@
 
 > **All-in-One Operating System for Yoga, Pilates, Fitness, Dance, Martial Arts & Wellness Studios**  
 > **Nền tảng Quản trị & Vận hành Studio Toàn diện (Mã nguồn mở & STUVIN Cloud)**
+>
+> **[Documentation (`docs.stuvin.com`)](https://docs.stuvin.com)** · **[Open Source Hub](https://stuvin.com/open-source)** · **[STUVIN Cloud (`stuvin.com`)](https://stuvin.com)** · **[Discussions](https://github.com/stuvin-hq/stuvin/discussions)**
 
 [![License: AGPL-3.0 + Commercial](https://img.shields.io/badge/License-AGPLv3%20%2B%20Commercial-4F46E5.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12.0-339933.svg)](https://nodejs.org/)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.2-000000.svg)](https://nextjs.org/)
 [![PostgreSQL 16 + FORCE RLS](https://img.shields.io/badge/PostgreSQL-16%20%2B%20FORCE%20RLS-336791.svg)](https://www.postgresql.org/)
-[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%20(39%20Workspaces)-3178C6.svg)](https://www.typescriptlang.org/)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict%20(38%20Workspaces)-3178C6.svg)](https://www.typescriptlang.org/)
 
 ---
 
@@ -85,7 +87,6 @@ pnpm --filter @stuvin/db db:seed
 pnpm dev:web
 ```
 
-In `cloud` development mode (`STUVIN_EDITION=cloud`), test multi-studio subdomains locally at `http://studio1.localhost:4000` and `http://studio2.localhost:4000`.  
 In `community` mode (`STUVIN_EDITION=community`), access your single Studio directly at `http://localhost:4000`.
 
 ### Quality Gates / Kiểm tra chất lượng mã nguồn
@@ -105,7 +106,6 @@ pnpm test                             # Monorepo Vitest unit & contract suites
 stuvin/
 ├── apps/
 │   ├── web/                # Next.js 16 — Studio Dashboard, Public Booking, Customer Portal & APIs
-│   ├── admin/              # Next.js 16 — STUVIN Cloud Platform Admin Console
 │   └── mobile/             # Expo React Native — Customer Mobile App
 ├── services/
 │   └── worker/             # BullMQ & Outbox Background Worker (schedules, payroll, email, recovery)
@@ -120,15 +120,15 @@ stuvin/
 │   ├── pos/                # POS Orders, Inventory & Gift Cards
 │   └── ...                 # 35+ modular DDD packages (payroll, marketing, crm, inbox, media, redis, ui)
 ├── infrastructure/
-│   ├── postgres/           # Community RLS role initialization scripts
-│   └── caddy/              # STUVIN Cloud On-Demand TLS ingress for Custom Domains
-├── docker-compose.yml   # 1-Command Self-Hosted STUVIN Community stack
+│   └── postgres/           # Community RLS role initialization scripts
+└── docker-compose.yml   # 1-Command Self-Hosted STUVIN Community stack
 ```
 
 ---
 
 ## Documentation & Governance / Tài liệu & Quy chuẩn cộng đồng
 
+- **[STUVIN Docs (`https://docs.stuvin.com`)](https://docs.stuvin.com)** — Self-Hosting Docker guide, Environment Variables, Payment Gateways & API Reference
 - [`ARCHITECTURE.md`](./ARCHITECTURE.md) — DDD Architecture, Tenant Isolation (`FORCE RLS`), Event Bus & Coding Invariants
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Contribution workflow, engineering rules & CLA terms
 - [`SECURITY.md`](./SECURITY.md) — Private vulnerability disclosure (`security@stuvin.com`)
