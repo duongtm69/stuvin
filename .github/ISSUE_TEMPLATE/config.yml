@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security Vulnerability Disclosure
-    url: https://github.com/duongtm69/stuvin/blob/main/SECURITY.md
+    url: https://github.com/stuvin-hq/stuvin/blob/main/SECURITY.md
     about: Please report security issues privately per SECURITY.md — never in public issues.
   - name: STUVIN Cloud Managed Hosting
     url: https://stuvin.com

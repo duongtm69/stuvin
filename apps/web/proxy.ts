@@ -223,6 +223,7 @@ export async function proxy(request: NextRequest) {
   requestHeaders.delete('x-org-timezone')
   requestHeaders.delete('x-org-currency')
   requestHeaders.delete('x-org-sub-status')
+  requestHeaders.delete('x-stuvin-docs-host')
   // 1.5. Automatic Visitor Locale Detection & Cookie Management
   // Priority 0: Explicit ?lang=vi|en query parameter (e.g. cross-subdomain login redirect or language deep-link).
   // Priority 1: User's manual selection via cookie 'stuvin_locale' ('vi' | 'en') is strictly preserved.
@@ -253,17 +254,22 @@ export async function proxy(request: NextRequest) {
 
   requestHeaders.set('x-stuvin-locale', activeLocale)
 
-  function finalizePassThrough(reqHeaders: Headers): NextResponse {
-    const res = NextResponse.next({ request: { headers: reqHeaders } })
+  function applyLocaleResponseHeaders(res: NextResponse, cookieDomain?: string): NextResponse {
     if (shouldPersistLocaleCookie) {
       res.cookies.set('stuvin_locale', activeLocale, {
         path: '/',
         maxAge: 31536000,
         sameSite: 'lax',
+        ...(cookieDomain ? { domain: cookieDomain } : {}),
       })
     }
     res.headers.set('x-stuvin-locale', activeLocale)
     return res
+  }
+
+  function finalizePassThrough(reqHeaders: Headers, cookieDomain?: string): NextResponse {
+    const res = NextResponse.next({ request: { headers: reqHeaders } })
+    return applyLocaleResponseHeaders(res, cookieDomain)
   }
 
   const host = request.headers.get('host') ?? ''
@@ -271,6 +277,67 @@ export async function proxy(request: NextRequest) {
   const clientTenantSlug = request.headers.get('x-tenant-slug')
   const isLocalHost = hostWithoutPort === 'localhost' || hostWithoutPort === '127.0.0.1' || hostWithoutPort === '10.0.2.2'
   const slug = extractSlug(host, APP_DOMAIN) || (clientTenantSlug && isLocalHost ? clientTenantSlug : null)
+  const communityMode = isCommunityEdition()
+  const normalizedAppDomain = APP_DOMAIN.trim().toLowerCase().replace(/^www\./, '')
+  const sharedCookieDomain =
+    normalizedAppDomain &&
+    normalizedAppDomain !== 'localhost' &&
+    (hostWithoutPort === normalizedAppDomain || hostWithoutPort.endsWith(`.${normalizedAppDomain}`))
+      ? `.${normalizedAppDomain}`
+      : undefined
+
+  // ----------------------------------------------------------------
+  // STUVIN Documentation Portal Subdomain (docs.stuvin.com / docs.localhost)
+  // Serves apps/web/app/docs/** as the canonical developer & self-hosting docs host
+  // without treating "docs" as a Studio tenant slug.
+  // ----------------------------------------------------------------
+  if (slug === 'docs') {
+    requestHeaders.set('x-stuvin-docs-host', '1')
+
+    // Allow API, static assets, and Next.js internals directly without path prefixing
+    if (
+      pathname.startsWith('/api/') ||
+      pathname.startsWith('/_next/') ||
+      pathname === '/manifest.webmanifest' ||
+      pathname === '/sw.js' ||
+      /\.(?:png|jpg|jpeg|webp|svg|ico|woff2?|ttf|css|js|txt|xml|json)$/i.test(pathname)
+    ) {
+      return finalizePassThrough(requestHeaders, sharedCookieDomain)
+    }
+
+    // Avoid redundant /docs prefix on docs.stuvin.com (e.g. docs.stuvin.com/docs/x -> docs.stuvin.com/x)
+    if (pathname === '/docs' || pathname.startsWith('/docs/')) {
+      const strippedPath = pathname.slice('/docs'.length) || '/'
+      const canonicalUrl = new URL(strippedPath, request.url)
+      canonicalUrl.search = request.nextUrl.search
+      return NextResponse.redirect(canonicalUrl, 301)
+    }
+
+    const rewriteUrl = request.nextUrl.clone()
+    rewriteUrl.pathname = pathname === '/' ? '/docs' : `/docs${pathname}`
+    const rewriteRes = NextResponse.rewrite(rewriteUrl, { request: { headers: requestHeaders } })
+    return applyLocaleResponseHeaders(rewriteRes, sharedCookieDomain)
+  }
+
+  // On production root Cloud host (stuvin.com/docs/*), 301-redirect to canonical docs.stuvin.com/*
+  // Local dev (localhost:4000/docs/*) and self-hosted Community Edition keep /docs/* directly accessible.
+  const isProductionCloudRoot =
+    !communityMode &&
+    slug === null &&
+    !isLocalHost &&
+    normalizedAppDomain !== '' &&
+    normalizedAppDomain !== 'localhost' &&
+    (hostWithoutPort === normalizedAppDomain || hostWithoutPort === `www.${normalizedAppDomain}`)
+
+  if (isProductionCloudRoot && (pathname === '/docs' || pathname.startsWith('/docs/'))) {
+    const proto =
+      request.headers.get('x-forwarded-proto') ||
+      (request.nextUrl.protocol ? request.nextUrl.protocol.replace(':', '') : 'https')
+    const strippedPath = pathname.slice('/docs'.length) || '/'
+    const targetUrl = new URL(strippedPath, `${proto}://docs.${normalizedAppDomain}`)
+    targetUrl.search = request.nextUrl.search
+    return NextResponse.redirect(targetUrl, 301)
+  }
 
   // ----------------------------------------------------------------
   // Centralized Universal Login (Phương án B):
@@ -283,8 +350,6 @@ export async function proxy(request: NextRequest) {
     hostWithoutPort !== APP_DOMAIN &&
     hostWithoutPort !== `www.${APP_DOMAIN}`
   )
-
-  const communityMode = isCommunityEdition()
 
   if (!communityMode && isTenantDomain && (pathname === '/login' || pathname === '/sign-in')) {
     const portMatch = host.match(/:(\d+)$/)

@@ -26,12 +26,23 @@ import {
   UserList,
   Lightning,
   TerminalWindow,
+  GitBranch,
+  BookOpen,
+  Scales,
+  ShieldCheck,
+  ChatsCircle,
+  Sparkle,
+  RocketLaunch,
+  Article,
+  ArrowSquareOut,
 } from '@phosphor-icons/react'
+import { getDocsLink, getOpenSourceConfig } from '@/lib/open-source'
+import { GitHubStarPill } from './github-star-pill'
 
 export function PublicNavbar() {
-  const [activeDropdown, setActiveDropdown] = useState<'MADE_FOR' | 'FEATURES' | null>(null)
+  const [activeDropdown, setActiveDropdown] = useState<'MADE_FOR' | 'FEATURES' | 'COMMUNITY' | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [mobileSection, setMobileSection] = useState<'MADE_FOR' | 'FEATURES' | null>(null)
+  const [mobileSection, setMobileSection] = useState<'MADE_FOR' | 'FEATURES' | 'COMMUNITY' | null>(null)
   const [collapsed, setCollapsed] = useState(false)
   const [lastScrollY, setLastScrollY] = useState(0)
 
@@ -39,6 +50,9 @@ export function PublicNavbar() {
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null)
   const locale = useLocale()
   const pathname = usePathname()
+  const osConfig = getOpenSourceConfig()
+  const docsHomeHref = getDocsLink('/')
+  const docsSelfHostHref = getDocsLink('/self-hosting/docker')
 
   // Scroll collapsing behavior
   useEffect(() => {
@@ -68,7 +82,7 @@ export function PublicNavbar() {
   }, [pathname])
 
   useEffect(() => {
-    const breakpoint = window.matchMedia('(max-width: 1100px)')
+    const breakpoint = window.matchMedia('(max-width: 1160px)')
     const closeMenus = () => {
       setActiveDropdown(null)
       setMobileMenuOpen(false)
@@ -78,7 +92,7 @@ export function PublicNavbar() {
     return () => breakpoint.removeEventListener('change', closeMenus)
   }, [])
 
-  const handleMouseEnter = (type: 'MADE_FOR' | 'FEATURES') => {
+  const handleMouseEnter = (type: 'MADE_FOR' | 'FEATURES' | 'COMMUNITY') => {
     if (dropdownTimeoutRef.current) {
       clearTimeout(dropdownTimeoutRef.current)
       dropdownTimeoutRef.current = null
@@ -110,7 +124,7 @@ export function PublicNavbar() {
         transform: 'translateX(-50%)',
         zIndex: 100,
         width: 'calc(100% - 32px)',
-        maxWidth: collapsed ? '490px' : '1040px',
+        maxWidth: collapsed ? '490px' : '1160px',
         transition: 'max-width 350ms cubic-bezier(0.4, 0, 0.2, 1)',
       }}
       onMouseLeave={handleMouseLeave}
@@ -293,27 +307,39 @@ export function PublicNavbar() {
             {locale === 'vi' ? 'Bảng giá' : 'Pricing'}
           </Link>
 
-          {/* 5. Open a Studio */}
-          <Link
-            href="/opening-studio"
-            style={{
-              fontSize: '13.5px',
-              color: 'rgba(255, 255, 255, 0.88)',
-              fontWeight: 500,
-              textDecoration: 'none',
-              fontFamily: 'var(--font-inter)',
-              padding: '6px 4px',
-              transition: 'color 150ms',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = '#FFFFFF')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255, 255, 255, 0.88)')}
+          {/* 5. Community / Open Source Mega Menu */}
+          <div
+            style={{ position: 'relative' }}
+            onMouseEnter={() => handleMouseEnter('COMMUNITY')}
           >
-            {locale === 'vi' ? 'Khởi tạo' : 'Open a Studio'}
-          </Link>
+            <button
+              type="button"
+              aria-expanded={activeDropdown === 'COMMUNITY'}
+              onClick={() => setActiveDropdown((prev) => (prev === 'COMMUNITY' ? null : 'COMMUNITY'))}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                fontSize: '13.5px',
+                color: activeDropdown === 'COMMUNITY' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.88)',
+                fontWeight: 500,
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                padding: '6px 4px',
+                fontFamily: 'var(--font-inter)',
+                transition: 'color 150ms',
+              }}
+            >
+              <span>{locale === 'vi' ? 'Cộng đồng' : 'Community'}</span>
+            </button>
+          </div>
         </nav>
 
-        {/* Right Section: Language Toggle, Login & Mint Pill CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+        {/* Right Section: GitHub Star Pill, Language Toggle, Login & Mint Pill CTA */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          {/* GitHub Open Source Pill (Desktop) */}
+          <GitHubStarPill variant="navbar" className="public-navbar-desktop-only" />
           {/* Language Switcher */}
           <button
             onClick={toggleLanguage}
@@ -428,7 +454,8 @@ export function PublicNavbar() {
             left: '50%',
             transform: 'translateX(-50%)',
             width: '100%',
-            maxWidth: '1040px',
+            maxWidth: '1160px',
+            boxSizing: 'border-box',
             backgroundColor: '#FFFFFF',
             borderRadius: '20px',
             border: '1px solid rgba(0, 0, 0, 0.08)',
@@ -463,11 +490,33 @@ export function PublicNavbar() {
                 color: '#64748B',
                 fontFamily: 'var(--font-inter)',
                 lineHeight: 1.5,
-                margin: 0,
+                margin: '0 0 20px 0',
               }}
             >
               {locale === 'vi' ? 'Được thiết kế chuẩn mực theo cách studio của bạn vận hành' : 'Built for the way you run your studio'}
             </p>
+            <Link
+              href="/opening-studio"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 14px',
+                borderRadius: '12px',
+                backgroundColor: '#F0FDFA',
+                border: '1px solid #CCFBF1',
+                color: '#0D9488',
+                fontSize: '13px',
+                fontWeight: 700,
+                textDecoration: 'none',
+                fontFamily: 'var(--font-inter)',
+                width: 'fit-content',
+              }}
+            >
+              <RocketLaunch size={15} weight="bold" />
+              <span>{locale === 'vi' ? 'Đang chuẩn bị mở Studio?' : 'Opening a new studio?'}</span>
+              <ArrowRight size={13} weight="bold" />
+            </Link>
           </div>
 
           {/* Vertical Divider */}
@@ -593,7 +642,8 @@ export function PublicNavbar() {
             left: '50%',
             transform: 'translateX(-50%)',
             width: '100%',
-            maxWidth: '1040px',
+            maxWidth: '1160px',
+            boxSizing: 'border-box',
             backgroundColor: '#FFFFFF',
             borderRadius: '20px',
             border: '1px solid rgba(0, 0, 0, 0.08)',
@@ -738,6 +788,174 @@ export function PublicNavbar() {
       )}
 
       {/* ========================================================================= */}
+      {/* MEGA-DROPDOWN: "Community & Open Source" */}
+      {/* ========================================================================= */}
+      {activeDropdown === 'COMMUNITY' && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 'calc(100% + 10px)',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '100%',
+            maxWidth: '1160px',
+            boxSizing: 'border-box',
+            backgroundColor: '#FFFFFF',
+            borderRadius: '20px',
+            border: '1px solid rgba(0, 0, 0, 0.08)',
+            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 4px 16px rgba(0, 0, 0, 0.08)',
+            padding: '32px 36px',
+            display: 'grid',
+            gridTemplateColumns: '290px 1px 1fr',
+            gap: '32px',
+            animation: 'dropdownFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1)',
+            zIndex: 101,
+          }}
+          onMouseEnter={() => handleMouseEnter('COMMUNITY')}
+        >
+          {/* Left Column: Open Source Highlight */}
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '16px' }}>
+            <div>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '4px 10px',
+                  borderRadius: '9999px',
+                  backgroundColor: '#F0FDFA',
+                  border: '1px solid #CCFBF1',
+                  color: '#0D9488',
+                  fontSize: '11px',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  marginBottom: '12px',
+                }}
+              >
+                <GitBranch size={12} weight="bold" />
+                <span>AGPL-3.0 Open Source</span>
+              </div>
+              <h3
+                style={{
+                  fontSize: '21px',
+                  fontFamily: 'var(--font-manrope)',
+                  fontWeight: 700,
+                  color: '#0F172A',
+                  lineHeight: 1.3,
+                  margin: '0 0 10px 0',
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                {locale === 'vi' ? 'Hệ sinh thái mở STUVIN' : 'STUVIN Open Ecosystem'}
+              </h3>
+              <p
+                style={{
+                  fontSize: '13.5px',
+                  color: '#64748B',
+                  fontFamily: 'var(--font-inter)',
+                  lineHeight: 1.55,
+                  margin: 0,
+                }}
+              >
+                {locale === 'vi'
+                  ? 'Tự triển khai STUVIN Community bằng Docker Compose, đóng góp mã nguồn trên GitHub hoặc kết nối cùng cộng đồng chủ Studio.'
+                  : 'Self-host STUVIN Community with Docker Compose, contribute on GitHub, or learn from studio founders worldwide.'}
+              </p>
+            </div>
+
+            <div>
+              <GitHubStarPill
+                variant="light"
+                compact
+                label={locale === 'vi' ? 'Mã nguồn trên GitHub' : 'Explore on GitHub'}
+              />
+            </div>
+          </div>
+
+          {/* Vertical Divider */}
+          <div style={{ width: '1px', backgroundColor: '#E2E8F0', height: '100%' }} />
+
+          {/* Right Area: 2 Columns */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px' }}>
+            <div>
+              <div style={featureSectionHeaderStyle}>
+                {locale === 'vi' ? 'Mã nguồn mở & Tự vận hành' : 'Open Source & Self-Hosting'}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <FeatureCardLink
+                  href="/open-source"
+                  icon={GitBranch}
+                  title="STUVIN Open Source"
+                  subtitle={locale === 'vi' ? 'Tổng quan STUVIN Community Edition, kiến trúc & lộ trình' : 'STUVIN Community Edition overview, architecture & quickstart'}
+                />
+                <FeatureCardLink
+                  href={docsSelfHostHref}
+                  icon={TerminalWindow}
+                  title={locale === 'vi' ? 'Hướng dẫn Self-Host (Docker)' : 'Self-Hosting Guide (Docker)'}
+                  subtitle={locale === 'vi' ? 'Khởi chạy 1 Studio hoàn chỉnh trong 1 lệnh Docker Compose' : 'Launch a complete single-studio stack with 1 Docker command'}
+                  external={docsSelfHostHref.startsWith('http')}
+                />
+                <FeatureCardLink
+                  href="/open-source/licensing"
+                  icon={Scales}
+                  title={locale === 'vi' ? 'Giấy phép AGPL-3.0 & Commercial' : 'Licensing (AGPL-3.0 & Commercial)'}
+                  subtitle={locale === 'vi' ? 'Phạm vi sử dụng miễn phí, White-label và điều khoản CLA' : 'Self-host rights, White-label terms, and CLA overview'}
+                />
+                <FeatureCardLink
+                  href={osConfig.repoUrl}
+                  icon={ArrowSquareOut}
+                  title={`github.com/${osConfig.repo}`}
+                  subtitle={locale === 'vi' ? 'Kho mã nguồn công khai, Releases & Issue tracker' : 'Public source repository, releases & issue tracker'}
+                  external
+                />
+              </div>
+            </div>
+
+            <div>
+              <div style={featureSectionHeaderStyle}>
+                {locale === 'vi' ? 'Cộng đồng & Tài nguyên' : 'Community & Resources'}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <FeatureCardLink
+                  href={docsHomeHref}
+                  icon={BookOpen}
+                  title="STUVIN Docs"
+                  subtitle={locale === 'vi' ? 'Tài liệu kỹ thuật, cấu hình cổng thanh toán & API' : 'Technical documentation, payment gateways & API reference'}
+                  external={docsHomeHref.startsWith('http')}
+                />
+                <FeatureCardLink
+                  href="/customer-stories"
+                  icon={Sparkle}
+                  title={locale === 'vi' ? 'Câu chuyện khách hàng' : 'Customer Stories'}
+                  subtitle={locale === 'vi' ? 'Cách các Boutique Studio tăng trưởng cùng STUVIN' : 'How boutique studios grow and automate with STUVIN'}
+                />
+                <FeatureCardLink
+                  href="/blog"
+                  icon={Article}
+                  title={locale === 'vi' ? 'Blog & Cẩm nang' : 'Blog & Studio Guides'}
+                  subtitle={locale === 'vi' ? 'Kiến thức vận hành studio, giữ chân học viên & marketing' : 'Studio playbooks, retention tactics & product updates'}
+                />
+                <FeatureCardLink
+                  href={osConfig.discussionsUrl}
+                  icon={ChatsCircle}
+                  title="GitHub Discussions"
+                  subtitle={locale === 'vi' ? 'Hỏi đáp cộng đồng, góp ý tính năng & chia sẻ kinh nghiệm' : 'Ask questions, propose features & connect with contributors'}
+                  external
+                />
+                <FeatureCardLink
+                  href="/security"
+                  icon={ShieldCheck}
+                  title={locale === 'vi' ? 'Chính sách bảo mật' : 'Security Policy'}
+                  subtitle={locale === 'vi' ? 'Báo cáo lỗ hổng riêng tư (security@stuvin.com) & FORCE RLS' : 'Responsible vulnerability disclosure & FORCE RLS architecture'}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
       {/* MOBILE MENU ACCORDION */}
       {/* ========================================================================= */}
       {mobileMenuOpen && (
@@ -788,6 +1006,7 @@ export function PublicNavbar() {
                   <Link href="/studios/fitness-studio-software" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Phòng tập Fitness & Gym' : 'Fitness Studios'}</Link>
                   <Link href="/studios/pt-studio-software" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Studio PT & Kèm nhóm nhỏ' : 'PT & Semi-Private Studios'}</Link>
                   <Link href="/studios/multilocations-franchises" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Chuỗi Studio & Nhượng quyền' : 'Multi-location & Franchise'}</Link>
+                  <Link href="/opening-studio" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Khởi tạo Studio mới' : 'Open a Studio'}</Link>
                 </div>
               )}
             </div>
@@ -836,13 +1055,40 @@ export function PublicNavbar() {
               {locale === 'vi' ? 'Bảng giá' : 'Pricing'}
             </Link>
 
-            {/* Open a Studio */}
-            <Link href="/opening-studio" style={mobileHeaderLinkStyle}>
-              {locale === 'vi' ? 'Khởi tạo' : 'Open a Studio'}
-            </Link>
+            {/* Mobile Community & Open Source */}
+            <div>
+              <button
+                onClick={() => setMobileSection(mobileSection === 'COMMUNITY' ? null : 'COMMUNITY')}
+                style={mobileHeaderButtonStyle}
+              >
+                <span>{locale === 'vi' ? 'Cộng đồng & Open Source' : 'Community & Open Source'}</span>
+                <CaretDown
+                  size={14}
+                  style={{
+                    transform: mobileSection === 'COMMUNITY' ? 'rotate(180deg)' : 'rotate(0)',
+                    transition: 'transform 200ms ease',
+                  }}
+                />
+              </button>
+              {mobileSection === 'COMMUNITY' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '10px 0 6px 12px' }}>
+                  <Link href="/open-source" style={mobileSubLinkStyle}>STUVIN Open Source</Link>
+                  <a href={docsHomeHref} style={mobileSubLinkStyle}>STUVIN Docs</a>
+                  <a href={docsSelfHostHref} style={mobileSubLinkStyle}>{locale === 'vi' ? 'Hướng dẫn Self-Host (Docker)' : 'Self-Hosting Guide (Docker)'}</a>
+                  <Link href="/open-source/licensing" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Giấy phép AGPL-3.0 & Commercial' : 'Licensing (AGPL-3.0)'}</Link>
+                  <Link href="/security" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Chính sách bảo mật' : 'Security Policy'}</Link>
+                  <Link href="/customer-stories" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Câu chuyện khách hàng' : 'Customer Stories'}</Link>
+                  <Link href="/blog" style={mobileSubLinkStyle}>{locale === 'vi' ? 'Blog & Cẩm nang' : 'Blog & Guides'}</Link>
+                  <a href={osConfig.discussionsUrl} target="_blank" rel="noopener noreferrer" style={mobileSubLinkStyle}>GitHub Discussions</a>
+                </div>
+              )}
+            </div>
 
             {/* Actions */}
             <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <GitHubStarPill variant="dark" label={`GitHub · ${osConfig.repo}`} />
+              </div>
               <Link
                 href="/login"
                 style={{
@@ -894,14 +1140,16 @@ function FeatureCardLink({
   icon: Icon,
   title,
   subtitle,
+  external = false,
 }: {
   href: string
   icon: React.ElementType
   title: string
   subtitle: string
+  external?: boolean
 }) {
-  return (
-    <Link href={href} className="feature-card-link">
+  const inner = (
+    <>
       <div
         style={{
           width: '32px',
@@ -945,6 +1193,25 @@ function FeatureCardLink({
           {subtitle}
         </div>
       </div>
+    </>
+  )
+
+  if (external || href.startsWith('http')) {
+    return (
+      <a
+        href={href}
+        target={href.includes('github.com') ? '_blank' : undefined}
+        rel={href.includes('github.com') ? 'noopener noreferrer' : undefined}
+        className="feature-card-link"
+      >
+        {inner}
+      </a>
+    )
+  }
+
+  return (
+    <Link href={href} className="feature-card-link">
+      {inner}
     </Link>
   )
 }

@@ -14,6 +14,7 @@
     "db:seed": "tsx src/seed.ts",
     "db:seed:plans": "tsx src/seed-plan-quotas.ts",
     "db:seed:blog": "tsx prisma/seed-blog.ts",
+    "db:seed:customer-stories": "tsx prisma/seed-customer-stories.ts",
     "db:seed:demo:reset": "tsx src/seed-clean-production.ts",
     "db:seed:demo": "tsx src/seed-production-system.ts",
     "db:seed:e2e": "tsx src/seed-e2e.ts",

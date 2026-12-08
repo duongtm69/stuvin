@@ -20,6 +20,11 @@ const RESERVED_SLUGS = new Set([
   'help',
   'mail',
   'blog',
+  'docs',
+  'community',
+  'open-source',
+  'security',
+  'developers',
   'stuvin',
   'status',
 ])

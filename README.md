@@ -48,7 +48,7 @@ Run **STUVIN Community Edition** (`1` Studio with `100%` of Studio features unlo
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/duongtm69/stuvin.git
+git clone https://github.com/stuvin-hq/stuvin.git
 cd stuvin
 
 # 2. Configure environment variables (IMPORTANT: replace default secrets before exposing publicly)

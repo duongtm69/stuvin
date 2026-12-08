@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { prisma } from '@stuvin/db'
+import { ORDERED_DOCS } from '@/lib/docs/registry'
+import { getDocsCanonicalUrl } from '@/lib/open-source'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,7 +40,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/open-source`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/open-source/licensing`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/security`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
   ]
+
+  const docRoutes: MetadataRoute.Sitemap = ORDERED_DOCS.map((doc) => ({
+    url: getDocsCanonicalUrl(doc.slug),
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: doc.slug === '' ? 0.9 : 0.8,
+  }))
 
   // Dynamic Blog Posts
   const now = new Date()
@@ -98,5 +125,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }))
 
-  return [...staticRoutes, ...postRoutes, ...categoryRoutes, ...tagRoutes]
+  return [...staticRoutes, ...docRoutes, ...postRoutes, ...categoryRoutes, ...tagRoutes]
 }

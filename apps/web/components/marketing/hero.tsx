@@ -3,13 +3,15 @@
 import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { useTranslations } from 'next-intl'
-import { ArrowRight, Play, X } from '@phosphor-icons/react'
+import { useLocale, useTranslations } from 'next-intl'
+import { ArrowRight, GitBranch, Play, X } from '@phosphor-icons/react'
 
 export function PublicHero() {
   const [isVideoOpen, setIsVideoOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
   const t = useTranslations('marketing.hero')
+  const locale = useLocale()
+  const isVi = locale !== 'en'
 
   useEffect(() => {
     setMounted(true)
@@ -76,6 +78,36 @@ export function PublicHero() {
       />
 
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px', textAlign: 'center', position: 'relative', zIndex: 10 }}>
+        {/* Open Source Trust Eyebrow Pill */}
+        <div style={{ marginBottom: '20px' }}>
+          <Link
+            href="/open-source"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '6px 14px',
+              borderRadius: '9999px',
+              backgroundColor: 'rgba(45, 212, 191, 0.12)',
+              border: '1px solid rgba(45, 212, 191, 0.28)',
+              color: '#5EEAD4',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              textDecoration: 'none',
+              fontFamily: 'var(--font-inter)',
+              transition: 'background-color 150ms ease, border-color 150ms ease',
+            }}
+          >
+            <GitBranch size={14} weight="bold" />
+            <span>
+              {isVi
+                ? 'Mã nguồn mở AGPL-3.0 · Chạy trên STUVIN Cloud hoặc Self-Host'
+                : 'Open Source AGPL-3.0 · Run on STUVIN Cloud or Self-Host'}
+            </span>
+            <ArrowRight size={13} weight="bold" />
+          </Link>
+        </div>
+
         {/* Main Headline */}
         <h1
           style={{

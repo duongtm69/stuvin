@@ -18,10 +18,15 @@ import {
   Sparkle,
   ChatCircleDots,
   MapPin,
+  GitBranch,
+  TerminalWindow,
+  BookOpen,
 } from '@phosphor-icons/react'
 import { PublicNavbar } from '@/components/marketing/navbar'
 import { PublicFooter } from '@/components/marketing/footer'
 import { PublicPreFooterCTA } from '@/components/marketing/pre-footer-cta'
+import { GitHubStarPill } from '@/components/marketing/github-star-pill'
+import { getDocsLink } from '@/lib/open-source'
 
 // ============================================================================
 // DATA DEFINITIONS: 4 OFFICIAL STUVIN PRICING TIERS
@@ -64,8 +69,8 @@ const OFFICIAL_TIERS: OfficialPricingTier[] = [
     id: 'free',
     dbTier: 'FREE',
     name: 'FREE',
-    taglineVi: 'Community Cloud · HLV cá nhân & nhóm nhỏ',
-    taglineEn: 'Community Cloud · Solo instructors & small teams',
+    taglineVi: 'STUVIN Cloud Miễn phí · HLV cá nhân & nhóm nhỏ',
+    taglineEn: 'Free Cloud · Solo instructors & small teams',
     descriptionVi: 'Dành cho HLV cá nhân, CLB nhỏ, lớp yoga/dance tự do và dùng thử toàn bộ quy trình đặt lịch.',
     descriptionEn: 'For solo instructors, clubs, and trying out STUVIN Cloud booking & check-in workflows.',
     targetVi: '≤ 50 học viên • 1 cơ sở • Miễn phí mãi mãi',
@@ -444,6 +449,15 @@ const FAQS_LEFT: FaqItem[] = [
     answerEn:
       'Yes. Our team will migrate your entire member roster, active passes, and schedule history from your previous tool or Excel free of charge with zero studio downtime.',
   },
+  {
+    id: 'faq-7',
+    questionVi: 'Gói FREE trên STUVIN Cloud khác gì với STUVIN Community Edition (GitHub)?',
+    questionEn: 'How does the FREE STUVIN Cloud tier differ from STUVIN Community Edition?',
+    answerVi:
+      'Gói FREE trên STUVIN Cloud là dịch vụ vận hành sẵn (Zero-Ops, không cần VPS/kỹ thuật, có sẵn subdomain, backup & SSL) giới hạn ≤ 50 học viên và 30 lớp/tháng. Trong khi đó, STUVIN Community Edition (mã nguồn mở AGPL-3.0 trên GitHub) mở khóa 100% tính năng quản trị cho 1 Studio không giới hạn học viên, nhưng bạn tự cài đặt & vận hành hạ tầng Docker, PostgreSQL, sao lưu, SSL và giữ nguyên nhãn Powered by STUVIN.',
+    answerEn:
+      'The FREE STUVIN Cloud plan is fully managed (Zero-Ops hosting, backups, and SSL included) with limits of up to 50 active members and 30 classes/month. STUVIN Community Edition (AGPL-3.0 on GitHub) unlocks 100% of Studio features for 1 Studio on your own server via Docker Compose, while you manage infrastructure, backups, SMTP/SSL, and keep Powered by STUVIN attribution intact.',
+  },
 ]
 
 const FAQS_RIGHT: FaqItem[] = [
@@ -473,6 +487,15 @@ const FAQS_RIGHT: FaqItem[] = [
       'Gói Starter phù hợp cho 1 cơ sở, gói Pro bao gồm sẵn đến 3 cơ sở và gói Scale (1,199,000đ/tháng) bao gồm đến 10 cơ sở cùng thẻ tập All-Access liên chi nhánh, báo cáo so sánh và Open API. Bạn có thể mua thêm Add-on cơ sở bổ sung linh hoạt chỉ 149,000đ/cơ sở/tháng cho mọi gói trả phí.',
     answerEn:
       'Starter covers 1 location, Pro includes up to 3 locations, and Scale ($99/mo) includes up to 10 locations with cross-branch All-Access passes, consolidated reporting, and Open API. Extra locations can be added to any paid plan for just $10/location/mo.',
+  },
+  {
+    id: 'faq-8',
+    questionVi: 'Tôi có thể tự host STUVIN Community rồi sau này chuyển lên STUVIN Cloud không?',
+    questionEn: 'Can I self-host STUVIN Community now and migrate to STUVIN Cloud later?',
+    answerVi:
+      'Hoàn toàn được. STUVIN Community và STUVIN Cloud dùng chung cấu trúc cơ sở dữ liệu PostgreSQL & Prisma chuẩn. Khi studio mở rộng nhiều chi nhánh hoặc muốn gỡ nhãn thương hiệu (White-label) theo giấy phép thương mại, đội ngũ STUVIN sẽ hỗ trợ nhập toàn bộ dữ liệu sang STUVIN Cloud không gián đoạn.',
+    answerEn:
+      'Yes. STUVIN Community and STUVIN Cloud share the same PostgreSQL & Prisma schema. Whenever you outgrow single-studio self-hosting, need multi-branch management, or want White-label branding under a commercial plan, our team can seamlessly migrate your data to STUVIN Cloud.',
   },
 ]
 
@@ -993,6 +1016,149 @@ export function PricingClient() {
                 </div>
               )
             })}
+          </div>
+
+          {/* ------------------------------------------------------------------- */}
+          {/* 1B. COMMUNITY EDITION (OPEN SOURCE SELF-HOSTED) BANNER              */}
+          {/* ------------------------------------------------------------------- */}
+          <div
+            className="community-edition-banner"
+            style={{
+              marginTop: '28px',
+              background: 'linear-gradient(135deg, #072018 0%, #0F172A 60%, #1E1B4B 100%)',
+              borderRadius: '24px',
+              border: '1px solid rgba(45, 212, 191, 0.28)',
+              padding: '32px 36px',
+              display: 'grid',
+              gridTemplateColumns: '1.35fr auto',
+              gap: '28px',
+              alignItems: 'center',
+              boxShadow: '0 20px 44px -16px rgba(15, 23, 42, 0.4)',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  padding: '4px 12px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'rgba(45, 212, 191, 0.14)',
+                  border: '1px solid rgba(45, 212, 191, 0.32)',
+                  color: '#2DD4BF',
+                  fontSize: '11.5px',
+                  fontWeight: 800,
+                  letterSpacing: '0.06em',
+                  textTransform: 'uppercase',
+                  marginBottom: '12px',
+                }}
+              >
+                <GitBranch size={13} weight="bold" />
+                <span>{isVi ? 'Mã nguồn mở · AGPL-3.0' : 'Open Source · AGPL-3.0'}</span>
+              </div>
+
+              <h3
+                style={{
+                  fontFamily: 'var(--font-manrope)',
+                  fontSize: 'clamp(22px, 2.6vw, 28px)',
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  margin: '0 0 8px 0',
+                  letterSpacing: '-0.02em',
+                }}
+              >
+                STUVIN Community Edition
+              </h3>
+
+              <p
+                style={{
+                  fontSize: '14.5px',
+                  lineHeight: 1.6,
+                  color: 'rgba(241, 245, 249, 0.8)',
+                  margin: '0 0 18px 0',
+                  maxWidth: '660px',
+                }}
+              >
+                {isVi
+                  ? 'Phiên bản mã nguồn mở tự vận hành (Self-Hosted) của STUVIN có sẵn trên GitHub — mở khóa 100% tính năng quản trị cho 1 Studio bằng 1 lệnh Docker Compose. Bạn tự vận hành VPS, sao lưu PostgreSQL, SSL/SMTP và giữ nguyên nhãn Powered by STUVIN.'
+                  : 'A standard, self-hosted open-source version of STUVIN is available on GitHub — unlocking 100% of Studio features for 1 Studio via Docker Compose. Self-manage your server, PostgreSQL backups, SSL/SMTP, and keep Powered by STUVIN attribution intact.'}
+              </p>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '14px',
+                  fontSize: '12.5px',
+                  color: '#CBD5E1',
+                }}
+              >
+                {[
+                  isVi ? '1 Studio · 100% tính năng Studio' : '1 Studio · 100% Studio features',
+                  isVi ? 'Cài đặt 1 lệnh Docker Compose' : '1-Command Docker Compose',
+                  isVi ? 'Giữ nhãn Powered by STUVIN' : 'Powered by STUVIN attribution',
+                  isVi ? 'Tự vận hành hạ tầng (không Multi-Studio SaaS)' : 'Self-managed infra (single Studio)',
+                ].map((bullet) => (
+                  <span key={bullet} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <Check size={14} weight="bold" color="#2DD4BF" />
+                    <span>{bullet}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '10px',
+                alignItems: 'stretch',
+                minWidth: '220px',
+              }}
+            >
+              <GitHubStarPill
+                variant="dark"
+                label={isVi ? 'Xem trên GitHub' : 'View on GitHub'}
+              />
+              <a
+                href={getDocsLink('/self-hosting/docker')}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '7px',
+                  padding: '10px 18px',
+                  borderRadius: '9999px',
+                  backgroundColor: '#2DD4BF',
+                  color: '#071813',
+                  fontSize: '13.5px',
+                  fontWeight: 800,
+                  textDecoration: 'none',
+                  fontFamily: 'var(--font-inter)',
+                }}
+              >
+                <TerminalWindow size={15} weight="bold" />
+                <span>{isVi ? 'Hướng dẫn Self-Host' : 'Self-Hosting Guide'}</span>
+              </a>
+              <Link
+                href="/open-source"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '5px',
+                  padding: '4px 8px',
+                  color: '#5EEAD4',
+                  fontSize: '12.5px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                }}
+              >
+                <BookOpen size={14} weight="bold" />
+                <span>{isVi ? 'So sánh Cloud vs. Community →' : 'Compare Cloud vs. Community →'}</span>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -2047,6 +2213,9 @@ export function PricingClient() {
                 grid-template-columns: repeat(2, 1fr) !important;
               }
               .scale-split-container {
+                grid-template-columns: 1fr !important;
+              }
+              .community-edition-banner {
                 grid-template-columns: 1fr !important;
               }
             }

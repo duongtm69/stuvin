@@ -6,6 +6,7 @@ import { PublicStudioGallery } from '@/components/marketing/studio-gallery'
 import { PublicStatsSection } from '@/components/marketing/stats-section'
 import { PublicFeaturesBento } from '@/components/marketing/features-bento'
 import { PublicTestimonialQuote } from '@/components/marketing/testimonial-quote'
+import { PublicOpenSourceSection } from '@/components/marketing/open-source-section'
 import { PublicSolutionsGrid } from '@/components/marketing/solutions-grid'
 import { PublicPricingSection } from '@/components/marketing/pricing-section'
 import { PublicFooter } from '@/components/marketing/footer'
@@ -404,6 +405,7 @@ export default async function HomePage() {
           <PublicStatsSection />
           <PublicFeaturesBento />
           <PublicTestimonialQuote />
+          <PublicOpenSourceSection />
           <PublicSolutionsGrid articles={latestGuides} />
         </div>
 
